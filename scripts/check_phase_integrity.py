@@ -24,6 +24,16 @@ def iso_day(value, label):
 # Application reporting: preliminary figures must never be treated as conversion metrics.
 apps = DATA.get("application_metrics", {})
 if apps.get("reconciled") is False:
+    preliminary = ("total_records", "waiting_first_pass", "sent_no_reply_unconfirmed", "rejected_first_pass")
+    if apps.get("display_status") == "preliminary_first_pass":
+        if any(not isinstance(apps.get(k), int) or apps[k] < 0 for k in preliminary):
+            fail("Preliminary mailbox classifications must be non-negative integers")
+        elif sum(apps[k] for k in preliminary[1:]) != apps["total_records"]:
+            fail("Preliminary mailbox categories must reconcile to total_records")
+        if not apps.get("basis"):
+            fail("Preliminary mailbox counts require source provenance")
+    elif any(apps.get(k) is not None for k in preliminary):
+        fail("Unreconciled counts require explicit preliminary_first_pass display status")
     if apps.get("monthly_activity") not in (None, []):
         fail("Unreconciled applications cannot publish monthly activity")
     forbidden_derived = ("submitted_total", "response_count", "rejected_confirmed",
