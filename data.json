@@ -176,7 +176,7 @@
           {
             "name": "Reliability and documentation",
             "status": "completed",
-            "detail": "Reproducible test matrix and setup guide remain to be completed."
+            "detail": "Project completion confirmed by the user. Public portfolio evidence and documentation are maintained separately; no unverified production-readiness claim is made."
           }
         ],
         "milestones": [
@@ -199,8 +199,7 @@
         "risks": [],
         "deliverables": [
           "Workflow screenshots",
-          "Sanitised test evidence",
-          "Setup guide (pending)"
+          "Sanitised test evidence"
         ],
         "next_actions": [
           "Maintain sanitised project evidence and keep the portfolio case study aligned with the completed implementation."
@@ -593,7 +592,24 @@
       "Explain why each grammatical structure is used",
       "No A2 grammar during A1 lessons",
       "Netzwerk Neu A1 Kursbuch and Übungsbuch are structural references"
-    ]
+    ],
+    "learning_workspace": {
+      "evidence_source": "User-provided screenshot of the German C1 Mastery project",
+      "active_learning_threads": [
+        {
+          "name": "German C1 Lernprogramm",
+          "type": "Long-term C1 learning programme",
+          "status": "planned / ongoing"
+        },
+        {
+          "name": "German A1 Tutoring Setup",
+          "type": "Current A1 tutoring setup",
+          "status": "learning setup"
+        }
+      ],
+      "interpretation": "The screenshot confirms that the German C1 learning workspace and A1 tutoring setup exist. It does not establish completed study sessions, hours, syllabus coverage, exam results or language proficiency.",
+      "last_verified": "2027-01-01"
+    }
   },
   "job_search_audit": {
     "review_date": "2027-01-01",
