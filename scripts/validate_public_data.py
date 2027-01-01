@@ -33,19 +33,21 @@ for item in data["briefing"]:
         raise SystemExit("Each briefing item needs title and detail")
 metrics = data["application_metrics"]
 metric_keys = ("total_records", "waiting_first_pass", "sent_no_reply_unconfirmed", "rejected_first_pass")
-for key in metric_keys:
-    if not isinstance(metrics.get(key), int) or metrics[key] < 0:
-        raise SystemExit(f"Application metric {key} must be a non-negative integer")
-if sum(metrics[k] for k in metric_keys[1:]) != metrics["total_records"]:
-    raise SystemExit("First-pass categories must sum to total_records")
 if metrics.get("reconciled") not in (True, False) or not metrics.get("basis"):
     raise SystemExit("Application metrics must declare reconciliation state and provenance")
 if metrics.get("reconciled") is False:
+    if any(metrics.get(k) is not None for k in metric_keys):
+        raise SystemExit("Unreconciled application totals must be withheld (null)")
     if metrics.get("monthly_activity") not in (None, []):
         raise SystemExit("Unreconciled metrics cannot publish monthly activity")
     if any(metrics.get(k) is not None for k in ("interviews_confirmed", "offers_confirmed")):
         raise SystemExit("Unreconciled metrics cannot publish confirmed interview or offer counts")
 elif metrics.get("reconciled") is True:
+    for key in metric_keys:
+        if not isinstance(metrics.get(key), int) or metrics[key] < 0:
+            raise SystemExit(f"Reconciled application metric {key} must be a non-negative integer")
+    if sum(metrics[k] for k in metric_keys[1:]) != metrics["total_records"]:
+        raise SystemExit("Reconciled application categories must sum to total_records")
     for key in ("reconciled_at", "source_basis", "coverage_note"):
         if not metrics.get(key):
             raise SystemExit(f"Reconciled metrics require {key}")
