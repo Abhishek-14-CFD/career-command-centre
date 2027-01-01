@@ -40,7 +40,9 @@
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
-    "monthly_activity": []
+    "monthly_activity": [],
+    "display_status": "pending_reconciliation",
+    "display_note": "Application totals will appear after the private application register is reconciled. No incomplete mailbox count is presented as an application total."
   },
   "changes": [],
   "ready_to_review": [],
@@ -82,21 +84,67 @@
         "SQL",
         "Power BI",
         "Decision intelligence"
-      ]
-    },
-    {
-      "id": "joule",
-      "name": "SAP Joule Studio",
-      "category": "Learning & certification",
-      "status": "learning",
-      "summary": "Enterprise AI development learning and performance-based certification preparation.",
-      "next_action": "Review the Lesson 2 gaps, complete the required hands-on practice and prepare the scenario-based assessment before booking the exam window.",
-      "evidence": "SAP Joule Studio introductory learning material is recorded. Lesson 2 knowledge check was 2/5; certification preparation remains in progress. No exam pass or certification completion is claimed.",
-      "skills": [
-        "SAP",
-        "Enterprise AI",
-        "Scenario-based assessment"
-      ]
+      ],
+      "details": {
+        "overview": "Research-led platform for industrial supply-chain resilience and autonomous decision intelligence.",
+        "objectives": [
+          "Build a defensible evidence base from peer-reviewed research.",
+          "Translate accepted research into requirements and decision-support capabilities.",
+          "Demonstrate an end-to-end industrial supply-chain analytics workflow."
+        ],
+        "workstreams": [
+          {
+            "name": "Research and evidence review",
+            "status": "in_progress",
+            "detail": "702 records consolidated; Batch 01 screening and audit completed; 35 audit findings recorded."
+          },
+          {
+            "name": "Data and decision architecture",
+            "status": "planned",
+            "detail": "To be specified after evidence review and owner decisions."
+          },
+          {
+            "name": "Analytics and prototype",
+            "status": "planned",
+            "detail": "Implementation milestones will be recorded only when artefacts exist."
+          }
+        ],
+        "milestones": [
+          {
+            "name": "Project charter and research protocol",
+            "status": "completed",
+            "evidence": "Approved project charter and research protocol."
+          },
+          {
+            "name": "Consolidated literature screening dataset",
+            "status": "completed",
+            "evidence": "702-record consolidated dataset; Batch 01 screened."
+          },
+          {
+            "name": "Audit remediation and priority full-text review",
+            "status": "in_progress",
+            "evidence": "35 audit findings recorded; remediation remains open."
+          }
+        ],
+        "risks": [
+          "Outstanding audit findings may affect evidence quality.",
+          "Some priority papers are paywalled or require lawful access."
+        ],
+        "decisions": [
+          "Owner decision ODG-01 Option C — Hybrid inventory authority.",
+          "CAND-03 and UOD-12 Option A approved."
+        ],
+        "deliverables": [
+          "Project charter",
+          "Research protocol",
+          "702-record screening dataset",
+          "Batch 01 screening file",
+          "Audit findings register"
+        ],
+        "next_actions": [
+          "Resolve the outstanding research-audit findings, retrieve and assess priority full texts, then link each accepted claim to a source and planned platform requirement."
+        ]
+      }
     },
     {
       "id": "enquiry",
@@ -111,7 +159,56 @@
         "Gemini",
         "Workflow automation",
         "Google Sheets"
-      ]
+      ],
+      "details": {
+        "overview": "Independent prototype using n8n, Gemini, Google Sheets and Gmail to classify customer enquiries and support human-approved dispatch.",
+        "workstreams": [
+          {
+            "name": "Enquiry intake and classification",
+            "status": "prototype",
+            "detail": "Form intake, Gemini classification and Google Sheets tracking."
+          },
+          {
+            "name": "Human-approved email dispatch",
+            "status": "prototype",
+            "detail": "Approval and rejection routing with controlled Gmail dispatch."
+          },
+          {
+            "name": "Reliability and documentation",
+            "status": "in_progress",
+            "detail": "Reproducible test matrix and setup guide remain to be completed."
+          }
+        ],
+        "milestones": [
+          {
+            "name": "Core workflow prototype",
+            "status": "completed",
+            "evidence": "Two workflows documented."
+          },
+          {
+            "name": "Synthetic routing and approval tests",
+            "status": "completed",
+            "evidence": "Classification, queue, approval/rejection and failure recovery tested."
+          },
+          {
+            "name": "Concurrency and exactly-once verification",
+            "status": "not_started",
+            "evidence": "Not yet proven."
+          }
+        ],
+        "risks": [
+          "Concurrency and exactly-once delivery are not proven.",
+          "Export and live-workflow discrepancies require resolution."
+        ],
+        "deliverables": [
+          "Workflow screenshots",
+          "Sanitised test evidence",
+          "Setup guide (pending)"
+        ],
+        "next_actions": [
+          "Complete a reproducible test matrix and setup guide, resolve documented export/live-workflow discrepancies, and retain only sanitised evidence in the public portfolio."
+        ]
+      }
     },
     {
       "id": "automotive",
@@ -128,6 +225,254 @@
         "ANSA scripting",
         "Python"
       ]
+    },
+    {
+      "id": "haw-procurement",
+      "name": "HAW Kiel Procurement & Supplier Evaluation Agent",
+      "category": "Academic team project",
+      "status": "in_progress",
+      "summary": "Academic team project focused on supplier evaluation and scoring methodology with AI-agent development and automation, subject to team agreement and implemented evidence.",
+      "next_action": "Confirm team-agreed ownership and document the implemented supplier-scoring methodology and agent workflow.",
+      "evidence": "Planned contribution areas include Supplier Evaluation & Scoring Methodology and AI Agent Development & Automation. Do not claim individual ownership or completed implementation until confirmed by the team and supported by artefacts.",
+      "skills": [
+        "Procurement",
+        "Supplier evaluation",
+        "Scoring methodology",
+        "AI agents",
+        "Automation"
+      ],
+      "details": {
+        "overview": "Academic team project at HAW Kiel. The report distinguishes intended contribution from verified implementation.",
+        "workstreams": [
+          {
+            "name": "Supplier evaluation and scoring methodology",
+            "status": "planned",
+            "detail": "Intended responsibility, subject to team agreement."
+          },
+          {
+            "name": "AI agent development and automation",
+            "status": "planned",
+            "detail": "Intended responsibility, subject to team agreement."
+          }
+        ],
+        "risks": [
+          "Individual responsibility and delivered implementation must be confirmed with the team."
+        ],
+        "next_actions": [
+          "Confirm scope and ownership with the team.",
+          "Record actual deliverables and evidence."
+        ]
+      }
+    },
+    {
+      "id": "nordwerk-2030",
+      "name": "2030 Nordwerk Transformation Programme",
+      "category": "Simulated company management programme",
+      "status": "in_progress",
+      "summary": "A simulated industrial SME transformation programme. You act as Transformation Lead, coordinating strategy, operations, procurement, ERP, finance, automation and industrial AI towards 2030.",
+      "next_action": "Establish the programme baseline, confirm workstream charters and create the first evidence-backed transformation roadmap.",
+      "evidence": "Scenario assumptions: 2026 revenue €4.5M, 25 employees and 7% EBITDA; 2030 aspirations: €10M revenue, 55 employees, 12% EBITDA and 20% service revenue. These are simulation inputs and targets, not verified company results.",
+      "skills": [
+        "Industrial transformation",
+        "Business strategy",
+        "Operations",
+        "Procurement",
+        "ERP / SAP",
+        "Finance",
+        "Industrial AI",
+        "Business intelligence"
+      ],
+      "details": {
+        "overview": "Nordwerk Automation GmbH is treated as a fictional/simulated industrial automation SME. The programme explores how a traditional control-cabinet and industrial automation business could become a connected, automated, data-driven and AI-enabled industrial solutions provider by 2030.",
+        "role": "Transformation Lead (simulated programme)",
+        "vision": "Build a scalable industrial solutions provider with connected operations, disciplined management systems, digital processes and recurring service revenue.",
+        "baseline_and_targets": [
+          {
+            "metric": "Revenue",
+            "baseline": "€4.5M (scenario baseline)",
+            "target": "€10M by 2030"
+          },
+          {
+            "metric": "Employees",
+            "baseline": "25 (scenario baseline)",
+            "target": "55 by 2030"
+          },
+          {
+            "metric": "EBITDA margin",
+            "baseline": "7% (scenario baseline)",
+            "target": "12% by 2030"
+          },
+          {
+            "metric": "Service revenue share",
+            "baseline": "Not specified",
+            "target": "20% by 2030"
+          }
+        ],
+        "geography": "Germany and selected EU markets (strategic ambition).",
+        "workstreams": [
+          {
+            "name": "Corporate strategy and growth",
+            "status": "planned",
+            "detail": "Market positioning, customer segments, growth strategy and business model."
+          },
+          {
+            "name": "Sales and enquiry-to-quotation",
+            "status": "planned",
+            "detail": "Lead intake, quotation discipline, sales pipeline and conversion visibility."
+          },
+          {
+            "name": "Procurement and supply chain",
+            "status": "planned",
+            "detail": "Supplier strategy, sourcing, inventory policies and supply resilience."
+          },
+          {
+            "name": "Production and operational excellence",
+            "status": "planned",
+            "detail": "Order-to-production flow, capacity, scheduling, quality and productivity."
+          },
+          {
+            "name": "ERP and SAP-enabled processes",
+            "status": "planned",
+            "detail": "Enterprise process architecture, master data and ERP-enabled controls."
+          },
+          {
+            "name": "Finance and management intelligence",
+            "status": "planned",
+            "detail": "Budgeting, profitability, cash, working capital and KPI governance."
+          },
+          {
+            "name": "Automation and industrial AI",
+            "status": "planned",
+            "detail": "Workflow automation, decision support and governed AI use cases."
+          },
+          {
+            "name": "People and organisational transformation",
+            "status": "planned",
+            "detail": "Skills, roles, change management and operating model."
+          },
+          {
+            "name": "Service and customer experience",
+            "status": "planned",
+            "detail": "After-sales services, lifecycle support and recurring revenue."
+          }
+        ],
+        "milestones": [
+          {
+            "name": "Programme concept and scenario baseline",
+            "status": "in_progress",
+            "evidence": "Scenario definition and 2030 aspiration figures recorded; detailed validation remains open."
+          },
+          {
+            "name": "Transformation roadmap and workstream charters",
+            "status": "planned",
+            "evidence": "Not yet completed."
+          },
+          {
+            "name": "Integrated process and data architecture",
+            "status": "planned",
+            "evidence": "Not yet completed."
+          },
+          {
+            "name": "Pilot use cases and business case",
+            "status": "planned",
+            "evidence": "Not yet completed."
+          },
+          {
+            "name": "2030 target-state demonstration",
+            "status": "planned",
+            "evidence": "Not yet completed."
+          }
+        ],
+        "risks": [
+          "All baseline and target values are simulation assumptions and require transparent scenario labelling.",
+          "Scope is broad; sequencing and measurable workstream outcomes are required.",
+          "Do not imply Nordwerk is a real employer or that actual company results have been achieved."
+        ],
+        "linkedin": {
+          "purpose": "Build-in-public communication series documenting the simulated transformation with evidence-led educational posts.",
+          "cadence": "Approximately one high-quality post per week; publish only when supporting project evidence is ready.",
+          "disclosure": "Every post must clearly disclose Nordwerk as a fictional/simulated company and scenario. Never present simulated metrics as actual company performance.",
+          "workflow": [
+            "Planned",
+            "Drafting",
+            "Evidence ready",
+            "Reviewed",
+            "Published"
+          ],
+          "posts": [
+            {
+              "number": "Intro",
+              "title": "Introducing the 2030 Nordwerk transformation",
+              "status": "planned"
+            },
+            {
+              "number": "01",
+              "title": "Understanding the industrial business",
+              "status": "planned"
+            },
+            {
+              "number": "02",
+              "title": "Enquiry-to-quotation process",
+              "status": "planned"
+            },
+            {
+              "number": "03",
+              "title": "Data foundations and digital architecture",
+              "status": "planned"
+            },
+            {
+              "number": "04",
+              "title": "Procurement and inventory transformation",
+              "status": "planned"
+            },
+            {
+              "number": "05",
+              "title": "Order-to-production transformation",
+              "status": "planned"
+            },
+            {
+              "number": "06",
+              "title": "Management intelligence and KPIs",
+              "status": "planned"
+            },
+            {
+              "number": "07",
+              "title": "ERP and SAP Business One",
+              "status": "planned"
+            },
+            {
+              "number": "08",
+              "title": "Workflow automation",
+              "status": "planned"
+            },
+            {
+              "number": "09",
+              "title": "Enterprise AI",
+              "status": "planned"
+            },
+            {
+              "number": "10",
+              "title": "Integrated technology landscape",
+              "status": "planned"
+            },
+            {
+              "number": "11",
+              "title": "Lessons learned",
+              "status": "planned"
+            },
+            {
+              "number": "12",
+              "title": "Integrated transformation demonstration",
+              "status": "planned"
+            }
+          ]
+        },
+        "next_actions": [
+          "Establish programme baseline and workstream charters.",
+          "Define first-quarter deliverables and measurable KPIs.",
+          "Prepare the LinkedIn introduction only after the programme framing is documented."
+        ]
+      }
     }
   ],
   "job_policy": {
