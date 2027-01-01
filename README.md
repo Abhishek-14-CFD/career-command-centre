@@ -1,29 +1,46 @@
 # Career Command Centre
 
-A lightweight, public-safe career dashboard published with GitHub Pages.
+A lightweight, public-safe career dashboard published from this repository with GitHub Pages.
 
-## Structure
-- `index.html` — responsive four-section dashboard, job search/filter controls and aggregate application analytics.
-- `data.json` — public-safe content snapshot and aggregate metrics.
-- `scripts/validate_public_data.py` — validates schema, aggregate arithmetic, job eligibility gates and private-field exclusions.
-- `.github/workflows/pages.yml` — validates and deploys the site on pushes, manual runs and the configured daily schedule.
+## Dashboard
+- **Overview:** daily priorities, concise briefing, content/source freshness and pipeline counts.
+- **Job opportunities:** remote and hybrid tracks, filters, hard eligibility gates, evidence confidence, fit score and side-by-side comparison of up to three roles.
+- **Application performance:** aggregate status counts, verified funnel and monthly trends when reconciled. Preliminary mailbox categories are explicitly marked unreconciled; no response or conversion rates are calculated from them.
+- **Projects & skills:** evidence-led project status, next actions, skills and career focus.
 
-## Privacy boundary
-This repository and its GitHub Pages website are public. Individual application records, employer-specific statuses, email content, personal follow-up details, personal contact information and confidential data must never be published. The Applications page displays only aggregate first-pass mailbox statistics with an explicit unreconciled label. Interview and offer counts remain blank until verified.
+## Career job-search rules
+- **Track A:** strictly 100% remote anywhere in Germany; no mandatory onsite attendance, onboarding or occasional visits.
+- **Track B:** paid hybrid roles realistically commutable from Buxtehude, including Hamburg and nearby areas.
+- English must be sufficient and German must not be mandatory.
+- The user must be eligible as a master's student.
+- Ready-to-review roles must pass every hard gate: paid, student eligible, language, work mode/location, hours and not previously applied to or excluded.
+- Unknown evidence goes to Verify First; any failed hard gate excludes the role.
+- Fit score (0–5) and evidence confidence (high/medium/low) are separate.
+- Only official employer vacancy URLs and actual source-check dates are accepted.
 
-## Application metrics
-The current 46-record / 19 waiting / 12 sent-no-reply / 15 rejected figures come from an initial Gmail mailbox review on 1 January 2027. They are preliminary and not exhaustive. Silence is not treated as proof that an application remains pending. Reconcile against the private tracker before treating the metrics as final or calculating conversion rates.
+## Application data and privacy
+This repository and its GitHub Pages website are public. Individual application records, employer-specific statuses, email content, personal follow-up details, personal contact information and confidential data must never be published.
 
-## Job eligibility
-Ready-to-review roles must pass all hard gates: paid, master's-student eligible, English sufficient/German not mandatory, work-mode and location fit, hours fit, and not already applied to or excluded. Unknown facts go to Verify First; any failed hard gate excludes the role. Fit score (0–5) and evidence confidence are separate. Employer official vacancy URLs and actual source-check dates are required.
+The current 46-record / 19 waiting / 12 sent-no-reply / 15 rejected figures come from an initial Gmail mailbox review on 1 January 2027. They are preliminary, not exhaustive and not reconciled. Silence is not proof that an application remains pending. Interview, offer, funnel, monthly and rate metrics remain blank until a reliable aggregate dataset has been reconciled. Do not publish individual dates or employer names.
 
-Track A means 100% remote in Germany with no mandatory onsite attendance, including onboarding or occasional visits. Track B means paid hybrid work realistically commutable from Buxtehude. German-required roles are excluded unless explicitly requested.
+## Project data
+Project status is descriptive and evidence-led. The dashboard distinguishes professional experience, a prototype, active learning and in-progress portfolio work. It does not invent completion percentages. Update a project only when a real deliverable or milestone is supported by evidence.
 
-## Updating and reliability
-ChatGPT updates only public-safe data in this existing repository. The workflow validates the JSON before publishing. If validation fails, deployment stops and the previous published site remains available. A deployment alone is not evidence that vacancies were freshly researched. The source-check date must remain blank unless employer sources were actually opened and checked.
+## Reliability and publishing
+- data.json is the public content source.
+- scripts/validate_public_data.py validates schema, date formats, aggregate arithmetic, job gates, project records and blocked private fields.
+- .github/workflows/pages.yml validates and deploys on pushes, manual runs and a daily scheduled deployment at 07:30 UTC.
+- The daily GitHub Actions schedule deploys the latest committed data; it does not itself research vacancies or create new career information.
+- The daily Career Command Centre update automation is responsible for checking sources and committing public-safe updates. A source-check date must remain null unless employer sources were actually opened and checked.
+- If validation fails, deployment stops and the last valid published site remains available. A green deployment is not proof that the content was freshly researched.
 
 ## Local validation
 Run:
-```bash
-python3 scripts/validate_public_data.py
-```
+
+    python3 scripts/validate_public_data.py
+
+## Current files
+- index.html — responsive dashboard and client-side interactions.
+- data.json — public-safe snapshot, aggregate metrics, job lanes, career focus and project records.
+- scripts/validate_public_data.py — deployment data validation.
+- .github/workflows/pages.yml — GitHub Pages publishing workflow.
