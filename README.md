@@ -50,4 +50,7 @@ Run:
 - data.json — public-safe snapshot, aggregate metrics, job lanes, career focus and project records.
 - scripts/validate_public_data.py — deployment data validation.
 - .github/workflows/pages.yml — GitHub Pages publishing workflow.
-\n## Phase 7 quality assurance\n\nThe Phase 7 browser workflow checks all six navigation areas at desktop, tablet and mobile viewports, verifies job filters and the empty comparison state, confirms application totals remain withheld, checks project and German empty states, and fails on browser-console errors, failed requests or horizontal page overflow. The page includes a keyboard skip link, visible focus styles and a live publishing-status announcement.\n
+
+## Phase 7 quality assurance
+
+The Phase 7 browser workflow checks all six navigation areas at desktop, tablet and mobile viewports, verifies job filters and the empty comparison state, confirms application totals remain withheld, checks project and German empty states, and fails on browser-console errors, failed requests or horizontal page overflow. The page includes a keyboard skip link, visible focus styles and a live publishing-status announcement.
