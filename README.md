@@ -2,6 +2,10 @@
 
 A lightweight, public-safe career dashboard published from this repository with GitHub Pages.
 
+## Development roadmap
+
+See [docs/DEVELOPMENT_BLUEPRINT.md](docs/DEVELOPMENT_BLUEPRINT.md) for the phased implementation plan, data contracts, privacy rules, acceptance criteria and release gates.
+
 ## Dashboard
 - **Overview:** daily priorities, concise briefing, content/source freshness and pipeline counts.
 - **Job opportunities:** remote and hybrid tracks, filters, hard eligibility gates, evidence confidence, fit score and side-by-side comparison of up to three roles.
