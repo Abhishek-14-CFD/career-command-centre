@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "content_updated_at": "2027-01-01",
-  "sources_checked_at": null,
-  "update_status": "Public-safe snapshot · source freshness only updates after verified employer checks",
+  "sources_checked_at": "2027-01-01",
+  "update_status": "Official-source sample reviewed on 2027-01-01; no new vacancy passed every hard gate and prior-application exclusion.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -24,19 +24,19 @@
     },
     {
       "title": "Application statistics",
-      "detail": "The dashboard shows the preliminary 46-record mailbox review. It is not a reconciled application tracker."
+      "detail": "Application records have not been reconciled against a complete private application register. Public totals, employer-level outcomes and conversion metrics are therefore withheld."
     },
     {
       "title": "Privacy",
-      "detail": "Only aggregate first-pass application figures are published. Individual employer names, messages and follow-up details are excluded."
+      "detail": "Public project summaries are based on documented artefacts and tests. Individual application records, employer outcomes, personal messages and confidential project data remain private."
     }
   ],
   "application_metrics": {
-    "basis": "First-pass Gmail mailbox review on 2027-01-01; preliminary and not exhaustive",
-    "total_records": 46,
-    "waiting_first_pass": 19,
-    "sent_no_reply_unconfirmed": 12,
-    "rejected_first_pass": 15,
+    "basis": "Initial mailbox review only; not exhaustive and not reconciled against a complete private application register",
+    "total_records": null,
+    "waiting_first_pass": null,
+    "sent_no_reply_unconfirmed": null,
+    "rejected_first_pass": null,
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
@@ -74,8 +74,8 @@
       "category": "Flagship portfolio",
       "status": "in_progress",
       "summary": "Industrial Supply Chain Resilience & Autonomous Decision Intelligence Platform.",
-      "next_action": "Continue the literature review and record evidence for priority full-text papers.",
-      "evidence": "Project charter, research protocol and screening dataset exist; next deliverables must be evidenced before progress is updated.",
+      "next_action": "Resolve the outstanding research-audit findings, retrieve and assess priority full texts, then link each accepted claim to a source and planned platform requirement.",
+      "evidence": "Project charter, research protocol and consolidated 702-record screening dataset are established. Batch 01 contains 100 records (22 Include, 19 Maybe, 59 Exclude); an audit identified 35 findings. Owner decisions and research screening are documented; the platform remains in progress and no implementation milestone is claimed complete.",
       "skills": [
         "Supply chain resilience",
         "Python",
@@ -90,8 +90,8 @@
       "category": "Learning & certification",
       "status": "learning",
       "summary": "Enterprise AI development learning and performance-based certification preparation.",
-      "next_action": "Complete hands-on practice and scenario assessment preparation.",
-      "evidence": "Learning and practice are in progress; no certification completion is claimed.",
+      "next_action": "Review the Lesson 2 gaps, complete the required hands-on practice and prepare the scenario-based assessment before booking the exam window.",
+      "evidence": "SAP Joule Studio introductory learning material is recorded. Lesson 2 knowledge check was 2/5; certification preparation remains in progress. No exam pass or certification completion is claimed.",
       "skills": [
         "SAP",
         "Enterprise AI",
@@ -104,8 +104,8 @@
       "category": "Portfolio prototype",
       "status": "prototype",
       "summary": "n8n, Gemini and Google tools prototype for enquiry intake and classification.",
-      "next_action": "Maintain workflow documentation and evidence of test outcomes.",
-      "evidence": "Prototype workflow exists; no production deployment is claimed.",
+      "next_action": "Complete a reproducible test matrix and setup guide, resolve documented export/live-workflow discrepancies, and retain only sanitised evidence in the public portfolio.",
+      "evidence": "Independent n8n + Gemini prototype documented with two workflows: enquiry intake/classification and human-approved email dispatch. Synthetic tests covered classification, routing, multi-record queue, approval/rejection filtering, Gmail success, failure handling and manual recovery. A controlled dispatch test succeeded; concurrency and exactly-once delivery are not proven. No production deployment is claimed.",
       "skills": [
         "n8n",
         "Gemini",
@@ -119,8 +119,8 @@
       "category": "Professional experience",
       "status": "professional",
       "summary": "Approximately three years in automotive engineering across thermal management, external aerodynamics and cabin comfort.",
-      "next_action": "Translate simulation, validation and scripting experience into industrial engineering proof points.",
-      "evidence": "Professional experience at Akkodis; no confidential customer or project information.",
+      "next_action": "Create a public-safe skills translation showing how simulation validation, automation and engineering problem-solving transfer to industrial engineering and analytics roles.",
+      "evidence": "Approximately three years of professional automotive CAE/CFD experience, including full-vehicle thermal management, external aerodynamics and cabin comfort; work included vehicle programmes across vans, carlines and a truck model. Public description excludes customer and confidential project details.",
       "skills": [
         "CAE / CFD",
         "STAR-CCM+",
@@ -151,7 +151,8 @@
       "category": "Technical skills",
       "goal": "Strengthen pandas, NumPy and reproducible analysis for industrial and supply-chain problems.",
       "next_action": "Build and document one small, tested analysis from NorthStar data.",
-      "evidence": "Python scripting experience exists; new analytics evidence is being developed."
+      "evidence": "Python scripting and automation are supported by professional CAE/CFD work; pandas/NumPy supply-chain analytics remains a portfolio-development target.",
+      "evidence_state": "professionally_evidenced"
     },
     {
       "id": "sql-powerbi",
@@ -159,7 +160,8 @@
       "category": "Data and analytics skills",
       "goal": "Develop practical querying, modelling and dashboard skills.",
       "next_action": "Create a documented SQL analysis and a Power BI report using a clearly defined dataset.",
-      "evidence": "Tools are available; portfolio evidence remains to be completed."
+      "evidence": "Tools are available; portfolio evidence remains to be completed.",
+      "evidence_state": "target"
     },
     {
       "id": "sap-enterprise-ai",
@@ -167,7 +169,8 @@
       "category": "Enterprise AI skills",
       "goal": "Build practical SAP Joule Studio and enterprise AI capability.",
       "next_action": "Continue hands-on practice and scenario-based assessment preparation.",
-      "evidence": "Learning in progress; no certification completion is claimed."
+      "evidence": "Learning in progress; no certification completion is claimed.",
+      "evidence_state": "learning"
     },
     {
       "id": "industrial-engineering",
@@ -175,7 +178,8 @@
       "category": "Industrial engineering skills",
       "goal": "Build capability in supply chain, procurement, logistics and production planning.",
       "next_action": "Document one worked example that applies master's coursework to a supply chain or planning problem.",
-      "evidence": "M.Sc. Industrial Engineering studies in progress; portfolio evidence not yet recorded."
+      "evidence": "M.Sc. Industrial Engineering studies in progress; portfolio evidence not yet recorded.",
+      "evidence_state": "learning"
     },
     {
       "id": "german",
@@ -183,7 +187,8 @@
       "category": "Language development",
       "goal": "Progress from A1 foundations toward the long-term Goethe C1 objective.",
       "next_action": "Follow the two-session daily plan and record assessment-backed progress.",
-      "evidence": "A1 learning plan in place; no assessment recorded yet."
+      "evidence": "A1 learning plan in place; no assessment recorded yet.",
+      "evidence_state": "learning"
     }
   ],
   "german_learning": {
@@ -245,5 +250,13 @@
       "No A2 grammar during A1 lessons",
       "Netzwerk Neu A1 Kursbuch and Übungsbuch are structural references"
     ]
+  },
+  "job_search_audit": {
+    "review_date": "2027-01-01",
+    "scope": "Sample of current indexed Track A and Track B vacancies, with employer-source checks for shortlisted candidates.",
+    "result": "No new role was promoted to Ready or Verify First: reviewed candidates failed at least one hard gate, were closed/expired, were at a previously applied-to employer, or lacked sufficient official-source evidence.",
+    "published_ready": 0,
+    "published_verify_first": 0,
+    "rule": "A role is published only after official employer-source verification of paid status, master's-student eligibility, English sufficiency, work mode/location, hours and prior-application exclusion."
   }
 }
