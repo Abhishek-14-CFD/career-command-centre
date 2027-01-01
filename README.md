@@ -9,7 +9,7 @@ See [docs/DEVELOPMENT_BLUEPRINT.md](docs/DEVELOPMENT_BLUEPRINT.md) for the phase
 ## Dashboard
 - **Overview:** daily priorities, concise briefing, content/source freshness and pipeline counts.
 - **Job opportunities:** remote and hybrid tracks, filters, hard eligibility gates, evidence confidence, fit score and side-by-side comparison of up to three roles.
-- **Application performance:** aggregate status counts, verified funnel and monthly trends when reconciled. Preliminary mailbox categories are explicitly marked unreconciled; no response or conversion rates are calculated from them.
+- **Applications:** public application totals and outcomes remain withheld until the private application register is reconciled. No individual records or unreconciled funnel metrics are published.
 - **Projects:** portfolio and professional projects, evidence, status and next actions.
 - **Skills development:** a separate learning workspace for technical and professional capabilities, practice actions and evidence.
 - **German progress:** a dedicated A1-to-C1 learning plan with the agreed four-hour daily routine, two study sessions, 30-day A1 structure and assessment-based progress reporting.
@@ -27,7 +27,7 @@ See [docs/DEVELOPMENT_BLUEPRINT.md](docs/DEVELOPMENT_BLUEPRINT.md) for the phase
 ## Application data and privacy
 This repository and its GitHub Pages website are public. Individual application records, employer-specific statuses, email content, personal follow-up details, personal contact information and confidential data must never be published.
 
-The current 46-record / 19 waiting / 12 sent-no-reply / 15 rejected figures come from an initial Gmail mailbox review on 1 January 2027. They are preliminary, not exhaustive and not reconciled. Silence is not proof that an application remains pending. Interview, offer, funnel, monthly and rate metrics remain blank until a reliable aggregate dataset has been reconciled. Do not publish individual dates or employer names.
+Application totals, employer-specific outcomes, interview and offer counts, monthly trends and conversion rates are withheld while reconciliation is incomplete. Partial mailbox searches are not a complete denominator. Silence is not proof that an application remains pending. Publish aggregate metrics only after a complete private application register has been reconciled and the public-data validators pass.
 
 ## Project data
 Project status is descriptive and evidence-led. The dashboard distinguishes professional experience, a prototype, active learning and in-progress portfolio work. It does not invent completion percentages. Update a project only when a real deliverable or milestone is supported by evidence.
@@ -50,3 +50,4 @@ Run:
 - data.json — public-safe snapshot, aggregate metrics, job lanes, career focus and project records.
 - scripts/validate_public_data.py — deployment data validation.
 - .github/workflows/pages.yml — GitHub Pages publishing workflow.
+\n## Phase 7 quality assurance\n\nThe Phase 7 browser workflow checks all six navigation areas at desktop, tablet and mobile viewports, verifies job filters and the empty comparison state, confirms application totals remain withheld, checks project and German empty states, and fails on browser-console errors, failed requests or horizontal page overflow. The page includes a keyboard skip link, visible focus styles and a live publishing-status announcement.\n
