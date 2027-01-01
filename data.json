@@ -1,22 +1,46 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "content_updated_at": "2027-01-01",
   "sources_checked_at": null,
-  "update_status": "Static safe snapshot · fresh source check not yet recorded",
+  "update_status": "Public-safe snapshot published · vacancy sources not freshly checked",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
-      "reason": "Check the employer's official listing, paid status, student eligibility, English-language requirements and exact work location."
+      "reason": "Check the employer's official listing, paid status, master's student eligibility, English-language requirements and exact work location."
     },
     {
-      "title": "Advance one NorthStar deliverable",
-      "reason": "Choose a concrete, reviewable project output and record its evidence before changing milestone status."
+      "title": "Advance the next NorthStar evidence item",
+      "reason": "Continue the literature review and document the full-text evidence retrieved for priority papers."
     },
     {
       "title": "Strengthen one career proof point",
-      "reason": "Connect a practical Python, SQL, Power BI or SAP learning outcome to a requirement seen in suitable roles."
+      "reason": "Connect a practical Python, SQL, Power BI or SAP outcome to a requirement in a suitable role."
     }
   ],
+  "briefing": [
+    {
+      "title": "Vacancy freshness",
+      "detail": "No fresh vacancy-source check is recorded in this snapshot. Treat the job list as empty until official employer pages have been checked."
+    },
+    {
+      "title": "Application statistics",
+      "detail": "The dashboard shows the preliminary 46-record mailbox review. It is not a reconciled application tracker."
+    },
+    {
+      "title": "Privacy",
+      "detail": "Only aggregate first-pass application figures are published. Individual employer names, messages and follow-up details are excluded."
+    }
+  ],
+  "application_metrics": {
+    "basis": "First-pass Gmail mailbox review on 2027-01-01; preliminary and not exhaustive",
+    "total_records": 46,
+    "waiting_first_pass": 19,
+    "sent_no_reply_unconfirmed": 12,
+    "rejected_first_pass": 15,
+    "interviews_confirmed": null,
+    "offers_confirmed": null,
+    "reconciled": false
+  },
   "changes": [],
   "ready_to_review": [],
   "verify_first": [],
