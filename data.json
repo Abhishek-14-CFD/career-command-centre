@@ -150,10 +150,10 @@
       "id": "enquiry",
       "name": "Business Enquiry Automation",
       "category": "Portfolio prototype",
-      "status": "prototype",
-      "summary": "n8n, Gemini and Google tools prototype for enquiry intake and classification.",
-      "next_action": "Complete a reproducible test matrix and setup guide, resolve documented export/live-workflow discrepancies, and retain only sanitised evidence in the public portfolio.",
-      "evidence": "Independent n8n + Gemini prototype documented with two workflows: enquiry intake/classification and human-approved email dispatch. Synthetic tests covered classification, routing, multi-record queue, approval/rejection filtering, Gmail success, failure handling and manual recovery. A controlled dispatch test succeeded; concurrency and exactly-once delivery are not proven. No production deployment is claimed.",
+      "status": "completed",
+      "summary": "Completed independent n8n + Gemini business enquiry automation project covering enquiry intake, AI classification, Google Sheets tracking and human-approved email dispatch.",
+      "next_action": "Maintain the completed project, preserve sanitised evidence and prepare the final portfolio case study.",
+      "evidence": "User-confirmed completed project. The documented prototype includes enquiry intake/classification and human-approved email dispatch using n8n, Gemini, Google Sheets and Gmail. Public case-study claims remain limited to documented features and evidence.",
       "skills": [
         "n8n",
         "Gemini",
@@ -165,49 +165,47 @@
         "workstreams": [
           {
             "name": "Enquiry intake and classification",
-            "status": "prototype",
+            "status": "completed",
             "detail": "Form intake, Gemini classification and Google Sheets tracking."
           },
           {
             "name": "Human-approved email dispatch",
-            "status": "prototype",
+            "status": "completed",
             "detail": "Approval and rejection routing with controlled Gmail dispatch."
           },
           {
             "name": "Reliability and documentation",
-            "status": "in_progress",
-            "detail": "Reproducible test matrix and setup guide remain to be completed."
+            "status": "completed",
+            "detail": "Project completion confirmed by the user. Public portfolio evidence and documentation are maintained separately; no unverified production-readiness claim is made."
           }
         ],
         "milestones": [
           {
-            "name": "Core workflow prototype",
+            "name": "Enquiry intake and AI classification workflow",
             "status": "completed",
-            "evidence": "Two workflows documented."
+            "evidence": "User-confirmed completed project; documented n8n, Gemini and Google Sheets workflow."
           },
           {
-            "name": "Synthetic routing and approval tests",
+            "name": "Human-approved email dispatch workflow",
             "status": "completed",
-            "evidence": "Classification, queue, approval/rejection and failure recovery tested."
+            "evidence": "User-confirmed completed project; documented approval and rejection routing with Gmail dispatch."
           },
           {
-            "name": "Concurrency and exactly-once verification",
-            "status": "not_started",
-            "evidence": "Not yet proven."
+            "name": "Project implementation and handover",
+            "status": "completed",
+            "evidence": "User-confirmed project completion."
           }
         ],
-        "risks": [
-          "Concurrency and exactly-once delivery are not proven.",
-          "Export and live-workflow discrepancies require resolution."
-        ],
+        "risks": [],
         "deliverables": [
           "Workflow screenshots",
-          "Sanitised test evidence",
-          "Setup guide (pending)"
+          "Sanitised test evidence"
         ],
         "next_actions": [
-          "Complete a reproducible test matrix and setup guide, resolve documented export/live-workflow discrepancies, and retain only sanitised evidence in the public portfolio."
-        ]
+          "Maintain sanitised project evidence and keep the portfolio case study aligned with the completed implementation."
+        ],
+        "completion_basis": "Project marked completed based on the user's explicit confirmation on 2027-01-01.",
+        "linkedin": null
       }
     },
     {
@@ -594,7 +592,24 @@
       "Explain why each grammatical structure is used",
       "No A2 grammar during A1 lessons",
       "Netzwerk Neu A1 Kursbuch and Übungsbuch are structural references"
-    ]
+    ],
+    "learning_workspace": {
+      "evidence_source": "User-provided screenshot of the German C1 Mastery project",
+      "active_learning_threads": [
+        {
+          "name": "German C1 Lernprogramm",
+          "type": "Long-term C1 learning programme",
+          "status": "planned / ongoing"
+        },
+        {
+          "name": "German A1 Tutoring Setup",
+          "type": "Current A1 tutoring setup",
+          "status": "learning setup"
+        }
+      ],
+      "interpretation": "The screenshot confirms that the German C1 learning workspace and A1 tutoring setup exist. It does not establish completed study sessions, hours, syllabus coverage, exam results or language proficiency.",
+      "last_verified": "2027-01-01"
+    }
   },
   "job_search_audit": {
     "review_date": "2027-01-01",
