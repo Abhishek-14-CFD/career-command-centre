@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "content_updated_at": "2027-01-01",
+  "sources_checked_at": null,
+  "update_status": "Static safe snapshot · fresh source check not yet recorded",
+  "priorities": [
+    {
+      "title": "Verify suitable vacancies before shortlisting",
+      "reason": "Check the employer's official listing, paid status, student eligibility, English-language requirements and exact work location."
+    },
+    {
+      "title": "Advance one NorthStar deliverable",
+      "reason": "Choose a concrete, reviewable project output and record its evidence before changing milestone status."
+    },
+    {
+      "title": "Strengthen one career proof point",
+      "reason": "Connect a practical Python, SQL, Power BI or SAP learning outcome to a requirement seen in suitable roles."
+    }
+  ],
+  "changes": [],
+  "ready_to_review": [],
+  "verify_first": [],
+  "closed_or_excluded": []
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="A focused career command centre for verified opportunities, career priorities and project progress.">
+<title>Career Command Centre</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--text:#edf3fb;--muted:#9aabc0;--line:#26364b;--accent:#69a9ff;--green:#57c7a2;--amber:#f2bd66;--red:#f17d82;--shadow:0 12px 35px #0003}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--panel2:#f0f4f9;--text:#172235;--muted:#617187;--line:#dce4ee;--accent:#246bd1;--green:#138568;--amber:#a66a0b;--red:#c34950;--shadow:0 10px 28px #18304a12}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.side{background:var(--panel);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{font-weight:780;font-size:15px;letter-spacing:.045em}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:550;letter-spacing:.15em;text-transform:uppercase;margin-top:5px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;text-align:left;color:var(--muted);padding:11px 12px;border-radius:10px;cursor:pointer}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.side-note{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:11px}.main{padding:30px clamp(16px,4vw,55px);max-width:1550px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}.top h1{font-size:clamp(27px,4vw,39px);line-height:1.13;margin:7px 0}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer}.btn.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}.trust-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}.trust-item b{display:block;font-size:12px}.trust-item span{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow-wrap:anywhere}.trust-state{color:var(--amber)!important}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:16px;margin:0 0 12px}.card h3{font-size:15px;margin:0 0 6px}.metric{font-size:25px;font-weight:760;letter-spacing:-.035em;margin:4px 0}.muted{color:var(--muted)}.small{font-size:12px}.rowitem{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.rowitem:first-of-type{border-top:0}.rowitem p{color:var(--muted);font-size:12px;margin:3px 0 0}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted);font-size:10px;white-space:nowrap;height:max-content}.tag.good{color:var(--green)}.tag.warn{color:var(--amber)}.tag.bad{color:var(--red)}.layout2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:4px 0 15px}.sectionhead h2{margin:0;font-size:21px}.search{max-width:310px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{min-height:150px}.notice{border-left:3px solid var(--accent);padding:12px 14px;background:var(--panel2);border-radius:0 9px 9px 0;color:var(--muted);font-size:12px;margin-top:14px}.priority{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.priority:last-child{border-bottom:0}.priority-num{flex:0 0 27px;height:27px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;color:var(--accent);font-weight:750;font-size:12px}.priority p{margin:3px 0 0;color:var(--muted);font-size:12px}.empty{padding:25px 15px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.empty strong{display:block;color:var(--text);margin-bottom:5px}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.pill{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:11px}.pill.active{border-color:var(--accent);color:var(--text)}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:570px}.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:650}.link{color:var(--accent);text-decoration:none}.link:hover{text-decoration:underline}.footer{color:var(--muted);font-size:11px;margin:24px 2px 8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:14px 15px;border-right:0;border-bottom:1px solid var(--line);gap:10px}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding-top:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.top{display:block}.actions{margin-top:13px}.trust{grid-template-columns:1fr}.layout2,.tiles{grid-template-columns:1fr}.grid{gap:9px}.card{padding:15px}.sectionhead{align-items:flex-start;flex-direction:column}.search{max-width:none}.main{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.side,.actions,.trust{display:none!important}.app{display:block}.main{padding:0}.section{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:white;color:#111}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">CAREER COMMAND CENTRE<small>Personal career workspace</small></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-page="today">◷ &nbsp; Today</button>
+  <button data-page="jobs">⌕ &nbsp; Jobs</button>
+  <button data-page="applications">▤ &nbsp; Applications</button>
+  <button data-page="projects">◇ &nbsp; Projects</button>
+ </nav>
+ <div class="side-note">PUBLIC-SAFE VIEW<br>Personal application records are intentionally not published.</div>
+</aside>
+<main class="main">
+<header class="top">
+ <div><div class="eyebrow">PERSONAL COMMAND CENTRE</div><h1 id="pageTitle">Today</h1><p class="sub" id="pageSub">A clear view of what matters next.</p></div>
+ <div class="actions"><button class="btn" id="printBtn">Print</button><button class="btn primary" id="todayBtn">Today</button></div>
+</header>
+<div class="trust" aria-label="Data trust status">
+ <div class="trust-item"><b>Last content update</b><span id="updatedAt">Loading…</span></div>
+ <div class="trust-item"><b>Source verification</b><span id="checkedAt">Not yet verified</span></div>
+ <div class="trust-item"><b>Publishing health</b><span id="health" class="trust-state">Checking…</span></div>
+</div>
+<section class="section active" id="today">
+ <div class="grid">
+  <div class="card"><div class="eyebrow">FOCUS 01</div><div class="metric">Verified opportunities</div><p class="muted small">Only consider a role after its official vacancy, location, language, contract and student eligibility are checked.</p></div>
+  <div class="card"><div class="eyebrow">FOCUS 02</div><div class="metric">Career evidence</div><p class="muted small">Turn NorthStar, SAP learning and engineering experience into demonstrable skills and portfolio proof.</p></div>
+  <div class="card"><div class="eyebrow">FOCUS 03</div><div class="metric">Follow-through</div><p class="muted small">Keep application follow-ups and project milestones grounded in confirmed records.</p></div>
+ </div>
+ <div class="layout2">
+  <div class="card"><h2>Today's priorities</h2><div id="priorities"><div class="empty"><strong>Preparing priorities</strong>Loading the latest public-safe content.</div></div></div>
+  <div class="card"><h2>What changed</h2><div id="changes" class="empty"><strong>No verified changes published</strong>Updates will appear here when supported by reliable evidence.</div><div class="notice">No update is better than an invented update. When a source cannot be checked, the dashboard will say so.</div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>Opportunity lanes</h2><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div><span class="tag good">Ready to review</span><p class="muted small">Official listing verified and hard eligibility checks passed.</p><strong id="readyCount">0</strong></div>
+  <div><span class="tag warn">Verify first</span><p class="muted small">Potential fit, but one or more facts remain unconfirmed.</p><strong id="verifyCount">0</strong></div>
+  <div><span class="tag">Closed / excluded</span><p class="muted small">Expired, duplicate, applied-to or otherwise ineligible roles.</p><strong id="closedCount">0</strong></div>
+ </div></div>
+</section>
+<section class="section" id="jobs">
+ <div class="sectionhead"><h2>Job opportunities</h2><input class="search" id="jobSearch" type="search" placeholder="Search role, company or skill…" aria-label="Search jobs"></div>
+ <div class="pillrow"><span class="pill active">Track A · 100% remote Germany</span><span class="pill active">Track B · Hamburg commute area</span><span class="pill">English sufficient</span><span class="pill">Paid student roles</span></div>
+ <div id="jobList" class="empty"><strong>No live-verified vacancies published</strong>Carry-over leads are not presented as open jobs. A role appears here only after its official employer listing and eligibility have been checked.</div>
+ <div class="notice">Track A excludes mandatory onsite attendance, onboarding or occasional office visits. Track B is limited to realistic commutes from Buxtehude. German-required roles are excluded unless explicitly requested.</div>
+</section>
+<section class="section" id="applications">
+ <div class="sectionhead"><h2>Applications</h2></div>
+ <div class="card"><div class="eyebrow">PRIVACY BY DESIGN</div><h2 style="margin-top:7px">Personal application records are kept private</h2><p class="muted">This is a public GitHub Pages website. Individual employers, submission dates, response statuses, rejection history, email content and personal follow-up details are deliberately excluded from its published files.</p><p class="muted">Use your private application records for detailed tracking. This page can show only non-identifying, source-backed career guidance and general process rules.</p><span class="tag good">No personal application records published</span></div>
+ </section>
+<section class="section" id="projects">
+ <div class="sectionhead"><h2>Projects & career evidence</h2></div>
+ <div class="tiles" id="projectList">
+  <div class="card tile"><div class="eyebrow">FLAGSHIP</div><h3>NorthStar</h3><p class="muted small">Industrial Supply Chain Resilience & Autonomous Decision Intelligence Platform. Evidence for industrial engineering, supply chain analytics and decision support.</p><span class="tag warn">In progress</span></div>
+  <div class="card tile"><div class="eyebrow">ENTERPRISE AI</div><h3>SAP Joule Studio</h3><p class="muted small">Structured learning and practical preparation for enterprise AI development.</p><span class="tag">Learning track</span></div>
+  <div class="card tile"><div class="eyebrow">PROCESS AUTOMATION</div><h3>Business Enquiry Automation</h3><p class="muted small">n8n, Gemini and Google tools used to prototype enquiry intake and classification.</p><span class="tag">Portfolio project</span></div>
+  <div class="card tile"><div class="eyebrow">ENGINEERING EXPERIENCE</div><h3>Automotive CAE / CFD</h3><p class="muted small">Vehicle thermal management, external aerodynamics and cabin comfort; transferable modelling, validation and engineering problem-solving skills.</p><span class="tag good">Professional experience</span></div>
+ </div>
+ <div class="notice">Project status is descriptive, not a completion claim. Milestones will be changed only when a deliverable or decision is confirmed.</div>
+</section>
+<footer class="footer">Career Command Centre · Public-safe dashboard · <span id="footerStatus">Content status loading</span></footer>
+</main></div>
+<script>
+const pageCopy={today:["Today","A clear view of what matters next."],jobs:["Job opportunities","Verified opportunities, eligibility and evidence—not recycled leads."],applications:["Applications","Private application information is intentionally excluded from this public website."],projects:["Projects & career evidence","Build demonstrable evidence for industrial engineering and enterprise AI roles."]};
+function showPage(id){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.getElementById("pageTitle").textContent=pageCopy[id][0];document.getElementById("pageSub").textContent=pageCopy[id][1];window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("todayBtn").addEventListener("click",()=>showPage("today"));
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderPriorities(items){const el=document.getElementById("priorities");if(!items?.length){el.innerHTML='<div class="empty"><strong>No priorities published</strong>Waiting for the next verified update.</div>';return;}el.innerHTML=items.slice(0,3).map((x,i)=>'<div class="priority"><div class="priority-num">'+(i+1)+'</div><div><strong>'+safeText(x.title)+'</strong><p>'+safeText(x.reason)+'</p></div></div>').join("");}
+function renderChanges(items){const el=document.getElementById("changes");if(!items?.length){el.innerHTML='<div class="empty"><strong>No verified changes published</strong>Nothing new has been confirmed for this update.</div>';return;}el.className="";el.innerHTML=items.slice(0,6).map(x=>'<div class="rowitem"><div><b>'+safeText(x.title)+'</b><p>'+safeText(x.detail)+'</p></div></div>').join("");}
+function renderJobs(data){const el=document.getElementById("jobList");const jobs=[...(data.ready_to_review||[]),...(data.verify_first||[])];document.getElementById("readyCount").textContent=(data.ready_to_review||[]).length;document.getElementById("verifyCount").textContent=(data.verify_first||[]).length;document.getElementById("closedCount").textContent=(data.closed_or_excluded||[]).length;if(!jobs.length){el.className="empty";el.innerHTML='<strong>No live-verified vacancies published</strong>Potential roles will appear only after official-source and eligibility checks.';return;}function draw(q=""){const filtered=jobs.filter(j=>(j.title+" "+j.company+" "+j.skills).toLowerCase().includes(q));if(!filtered.length){el.className="empty";el.textContent="No matching opportunities.";return;}el.className="";el.innerHTML=filtered.map(j=>'<article class="card" style="margin-bottom:12px"><div class="rowitem"><div><h3>'+safeText(j.title)+' · '+safeText(j.company)+'</h3><p>'+safeText(j.location)+' · '+safeText(j.track)+' · '+safeText(j.work_mode)+'</p></div><span class="tag '+(j.lane==="ready"?"good":"warn")+'">'+(j.lane==="ready"?"Eligibility passed":"Verify first")+'</span></div><p class="muted small">'+safeText(j.summary)+'</p><p class="muted small">Fit: '+safeText(j.fit_score)+'/5 · Confidence: '+safeText(j.confidence)+' · Verified: '+safeText(j.verified_at)+'</p><p class="small"><a class="link" href="'+safeText(j.url)+'" target="_blank" rel="noopener noreferrer">Official vacancy page ↗</a></p></article>').join("");}draw();document.getElementById("jobSearch").addEventListener("input",e=>draw(e.target.value.toLowerCase()));}
+async function loadData(){try{const response=await fetch("./data.json",{cache:"no-store"});if(!response.ok)throw new Error("Data file unavailable");const d=await response.json();document.getElementById("updatedAt").textContent=d.content_updated_at||"Not supplied";document.getElementById("checkedAt").textContent=d.sources_checked_at||"No source check recorded";document.getElementById("health").textContent=d.update_status||"Status unknown";document.getElementById("footerStatus").textContent="Content updated "+(d.content_updated_at||"date unavailable");renderPriorities(d.priorities||[]);renderChanges(d.changes||[]);renderJobs(d);}catch(e){document.getElementById("updatedAt").textContent="Last valid snapshot unavailable";document.getElementById("checkedAt").textContent="Not verified";document.getElementById("health").textContent="Data unavailable";document.getElementById("footerStatus").textContent="Showing built-in public-safe fallback content";}}
+loadData();
+</script>
+</body></html>
