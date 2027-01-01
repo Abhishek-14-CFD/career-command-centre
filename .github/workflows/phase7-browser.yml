@@ -1,0 +1,34 @@
+name: Phase 7 browser and responsive checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - "hardening/phase-7-release"
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local dashboard
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/dashboard-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/dashboard-server.log
+          exit 1
+      - name: Test desktop, tablet and mobile dashboard
+        run: node scripts/e2e-smoke.mjs
