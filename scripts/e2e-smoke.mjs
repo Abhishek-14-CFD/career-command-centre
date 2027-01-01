@@ -20,16 +20,20 @@ try {
       if (!(await page.locator("#" + id).isVisible())) throw new Error(viewport.name + ": page not visible: " + id);
       if (await page.locator("#" + id).getAttribute("hidden") !== null) throw new Error(viewport.name + ": active page still hidden: " + id);
     }
-    await page.locator("#jobs").waitFor();
+    await page.locator('.nav button[data-page="jobs"]').click();
+    await page.locator("#jobs").waitFor({ state: "visible" });
     await page.locator("#jobSearch").fill("supply chain");
     await page.locator("#trackFilter").selectOption("A");
     await page.locator("#laneFilter").selectOption("verify");
     if (!(await page.locator("#compareBtn").isDisabled())) throw new Error(viewport.name + ": compare should be disabled with no eligible job cards");
-    await page.locator("#applications").waitFor();
+    await page.locator('.nav button[data-page="applications"]').click();
+    await page.locator("#applications").waitFor({ state: "visible" });
     if (!(await page.locator("#appChart").innerText()).includes("Application totals withheld")) throw new Error(viewport.name + ": unreconciled application totals are not safely withheld");
-    await page.locator("#projects").waitFor();
+    await page.locator('.nav button[data-page="projects"]').click();
+    await page.locator("#projects").waitFor({ state: "visible" });
     if (await page.locator("#projectList .project").count() < 1) throw new Error(viewport.name + ": project cards did not render");
-    await page.locator("#german").waitFor();
+    await page.locator('.nav button[data-page="german"]').click();
+    await page.locator("#german").waitFor({ state: "visible" });
     if (!(await page.locator("#germanHistory").innerText()).toLowerCase().includes("not yet recorded")) throw new Error(viewport.name + ": missing German study history state");
     const overflow = await page.evaluate(() => ({ body: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
     if (overflow.body > overflow.viewport + 1) throw new Error(viewport.name + ": horizontal page overflow " + JSON.stringify(overflow));
