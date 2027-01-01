@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "content_updated_at": "2027-01-01",
   "sources_checked_at": null,
-  "update_status": "Public-safe snapshot published · vacancy sources not freshly checked",
+  "update_status": "Public-safe snapshot · source freshness only updates after verified employer checks",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -39,10 +39,109 @@
     "rejected_first_pass": 15,
     "interviews_confirmed": null,
     "offers_confirmed": null,
-    "reconciled": false
+    "reconciled": false,
+    "monthly_activity": []
   },
   "changes": [],
   "ready_to_review": [],
   "verify_first": [],
-  "closed_or_excluded": []
+  "closed_or_excluded": [],
+  "career_kpis": {
+    "target_tracks": [
+      "A · 100% remote Germany",
+      "B · Hybrid Hamburg / commutable"
+    ],
+    "focus_areas": [
+      "Industrial Engineering",
+      "Supply Chain & Logistics",
+      "Procurement",
+      "Production Planning",
+      "Business Analytics",
+      "Industrial AI"
+    ],
+    "evidence_tools": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "SAP",
+      "Workflow automation"
+    ]
+  },
+  "projects": [
+    {
+      "id": "northstar",
+      "name": "NorthStar",
+      "category": "Flagship portfolio",
+      "status": "in_progress",
+      "summary": "Industrial Supply Chain Resilience & Autonomous Decision Intelligence Platform.",
+      "next_action": "Continue the literature review and record evidence for priority full-text papers.",
+      "evidence": "Project charter, research protocol and screening dataset exist; next deliverables must be evidenced before progress is updated.",
+      "skills": [
+        "Supply chain resilience",
+        "Python",
+        "SQL",
+        "Power BI",
+        "Decision intelligence"
+      ]
+    },
+    {
+      "id": "joule",
+      "name": "SAP Joule Studio",
+      "category": "Learning & certification",
+      "status": "learning",
+      "summary": "Enterprise AI development learning and performance-based certification preparation.",
+      "next_action": "Complete hands-on practice and scenario assessment preparation.",
+      "evidence": "Learning and practice are in progress; no certification completion is claimed.",
+      "skills": [
+        "SAP",
+        "Enterprise AI",
+        "Scenario-based assessment"
+      ]
+    },
+    {
+      "id": "enquiry",
+      "name": "Business Enquiry Automation",
+      "category": "Portfolio prototype",
+      "status": "prototype",
+      "summary": "n8n, Gemini and Google tools prototype for enquiry intake and classification.",
+      "next_action": "Maintain workflow documentation and evidence of test outcomes.",
+      "evidence": "Prototype workflow exists; no production deployment is claimed.",
+      "skills": [
+        "n8n",
+        "Gemini",
+        "Workflow automation",
+        "Google Sheets"
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive CAE / CFD",
+      "category": "Professional experience",
+      "status": "professional",
+      "summary": "Approximately three years in automotive engineering across thermal management, external aerodynamics and cabin comfort.",
+      "next_action": "Translate simulation, validation and scripting experience into industrial engineering proof points.",
+      "evidence": "Professional experience at Akkodis; do not disclose confidential customer or project information.",
+      "skills": [
+        "CAE / CFD",
+        "STAR-CCM+",
+        "ANSYS",
+        "ANSA scripting",
+        "Python"
+      ]
+    }
+  ],
+  "job_policy": {
+    "track_a": "100% remote anywhere in Germany; no mandatory onsite attendance, onboarding or occasional visits.",
+    "track_b": "Paid hybrid roles realistically commutable from Buxtehude, including Hamburg and nearby areas.",
+    "language": "English must be sufficient; German must not be mandatory.",
+    "eligibility": [
+      "Paid",
+      "Master's student eligible",
+      "Language requirement passed",
+      "Work mode and location passed",
+      "Hours compatible",
+      "Not previously applied to or excluded"
+    ],
+    "scoring": "Fit score (0–5) is separate from evidence confidence. A ready role must pass every hard gate."
+  }
 }
