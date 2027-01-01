@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Publish the latest ChatGPT-maintained data.json after the 08:00 Berlin update.
+    - cron: "30 7 * * *"
 permissions:
   contents: read
   pages: write
