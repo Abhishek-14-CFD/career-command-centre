@@ -24,3 +24,6 @@ Run:
 ```bash
 python3 scripts/validate_public_data.py
 ```
+
+
+Last repository rebuild: public-safe dashboard v2.
