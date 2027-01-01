@@ -143,5 +143,84 @@
       "Not previously applied to or excluded"
     ],
     "scoring": "Fit score (0–5) is separate from evidence confidence. A ready role must pass every hard gate."
+  },
+  "skills_development": [
+    {
+      "id": "python-analytics",
+      "name": "Python & data analytics",
+      "category": "Technical skill",
+      "goal": "Strengthen pandas, NumPy and reproducible analysis for industrial and supply-chain problems.",
+      "next_action": "Build and document one small, tested analysis from NorthStar data.",
+      "evidence": "Python scripting experience exists; new analytics evidence is being developed."
+    },
+    {
+      "id": "sql-powerbi",
+      "name": "SQL & Power BI",
+      "category": "Data skills",
+      "goal": "Develop practical querying, modelling and dashboard skills.",
+      "next_action": "Create a documented SQL analysis and a Power BI report using a clearly defined dataset.",
+      "evidence": "Tools are available; portfolio evidence remains to be completed."
+    },
+    {
+      "id": "sap-enterprise-ai",
+      "name": "SAP & Enterprise AI",
+      "category": "Enterprise technology",
+      "goal": "Build practical SAP Joule Studio and enterprise AI capability.",
+      "next_action": "Continue hands-on practice and scenario-based assessment preparation.",
+      "evidence": "Learning in progress; no certification completion is claimed."
+    },
+    {
+      "id": "german",
+      "name": "German language",
+      "category": "Language development",
+      "goal": "Progress from A1 foundations toward the long-term Goethe C1 objective.",
+      "next_action": "Follow the two-session daily plan and record assessment-backed progress.",
+      "evidence": "A1 learning plan and prior 15% progress estimate; current mastery needs reassessment."
+    }
+  ],
+  "german_learning": {
+    "current_level": "A1 learning stage",
+    "long_term_target": "Goethe-Zertifikat C1",
+    "main_resource": "Netzwerk Neu A1 Kursbuch and Übungsbuch",
+    "daily_hours": 4,
+    "session_1": "10:30–12:30 · Reading & Writing",
+    "session_2": "16:30–18:30 · Speaking & Listening",
+    "weekly_target_hours": 28,
+    "a1_target": "30 study days · 120 planned hours",
+    "progress_percent": 15,
+    "study_days_completed": null,
+    "latest_assessment": "Not recorded in this dashboard",
+    "last_updated": "2027-01-01",
+    "roadmap": [
+      {
+        "period": "Days 1–7",
+        "focus": "Foundation"
+      },
+      {
+        "period": "Days 8–14",
+        "focus": "Everyday German"
+      },
+      {
+        "period": "Days 15–21",
+        "focus": "Practical communication"
+      },
+      {
+        "period": "Days 22–26",
+        "focus": "Consolidation"
+      },
+      {
+        "period": "Days 27–30",
+        "focus": "Mock exams and final assessment"
+      }
+    ],
+    "reporting_fields": [
+      "Study time completed",
+      "Daily objective completion",
+      "A1 syllabus coverage",
+      "Grammar and vocabulary mastery",
+      "Reading and listening results",
+      "Speaking and writing feedback",
+      "Recurring mistakes and revision actions"
+    ]
   }
 }
