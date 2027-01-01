@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate public-safe data
         run: python3 scripts/validate_public_data.py
+      - name: Check cross-domain phase integrity
+        run: python3 scripts/check_phase_integrity.py
       - name: Check HTML structure
         run: python3 scripts/check_html.py
       - name: Check dashboard JavaScript syntax
