@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate public-safe data
         run: python3 scripts/validate_public_data.py
+      - name: Check HTML structure
+        run: python3 scripts/check_html.py
       - name: Check dashboard JavaScript syntax
         run: |
           python3 - <<'PY'
@@ -34,7 +36,7 @@ jobs:
           if len(scripts) != 1:
               raise SystemExit('Expected exactly one inline dashboard script')
           Path('/tmp/dashboard.js').write_text(scripts[0], encoding='utf-8')
-          required_ids = ['today', 'jobs', 'applications', 'projects', 'monthlyChart', 'funnelChart', 'applicationInsights', 'comparison', 'projectList']
+          required_ids = ['today', 'jobs', 'applications', 'projects', 'monthlyChart', 'funnelChart', 'applicationInsights', 'comparison', 'projectList', 'skills', 'german', 'skillsDevelopment', 'skillsPriorities', 'germanWeek', 'germanRules', 'germanSkills', 'germanReview', 'germanHistory', 'germanReport']
           missing = [item for item in required_ids if 'id="' + item + '"' not in html]
           if missing:
               raise SystemExit('Missing dashboard sections: ' + str(missing))
