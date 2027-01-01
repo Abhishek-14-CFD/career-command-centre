@@ -9,7 +9,7 @@ data = json.loads(Path("data.json").read_text(encoding="utf-8"))
 required = {"schema_version", "content_updated_at", "sources_checked_at", "update_status",
             "priorities", "briefing", "application_metrics", "changes",
             "ready_to_review", "verify_first", "closed_or_excluded",
-            "career_kpis", "projects", "job_policy"}
+            "career_kpis", "projects", "skills_development", "german_learning", "job_policy"}
 missing = required - data.keys()
 if missing:
     raise SystemExit(f"Missing required fields: {sorted(missing)}")
@@ -97,6 +97,29 @@ for project in projects:
         raise SystemExit("Project skills must be a list")
 if not isinstance(data["career_kpis"].get("target_tracks"), list) or not isinstance(data["career_kpis"].get("focus_areas"), list):
     raise SystemExit("Career KPI target tracks and focus areas must be lists")
+skills = data["skills_development"]
+if not isinstance(skills, list) or not skills:
+    raise SystemExit("skills_development must contain at least one skill record")
+skill_ids = set()
+for skill in skills:
+    for key in ("id", "name", "category", "goal", "next_action", "evidence"):
+        if not skill.get(key):
+            raise SystemExit(f"Skill development record is missing {key}")
+    if skill["id"] in skill_ids:
+        raise SystemExit("Skill development IDs must be unique")
+    skill_ids.add(skill["id"])
+german = data["german_learning"]
+if not isinstance(german, dict):
+    raise SystemExit("german_learning must be an object")
+for key in ("current_level", "long_term_target", "main_resource", "session_1", "session_2", "a1_target", "roadmap", "reporting_fields"):
+    if not german.get(key):
+        raise SystemExit(f"German learning plan is missing {key}")
+if german.get("daily_hours") != 4 or german.get("weekly_target_hours") != 28:
+    raise SystemExit("German learning plan must preserve the agreed 4-hour daily / 28-hour weekly target")
+if german.get("progress_percent") is not None and not 0 <= german["progress_percent"] <= 100:
+    raise SystemExit("German progress must be between 0 and 100 percent or null")
+if not isinstance(german["roadmap"], list) or not isinstance(german["reporting_fields"], list):
+    raise SystemExit("German roadmap and reporting fields must be lists")
 # Prevent individual application details and personal data from entering the public JSON.
 blocked = {"applications", "application_records", "emails", "email_content", "phone",
            "street_address", "candidate_name", "rejection_history", "personal_followups",
