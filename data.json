@@ -32,17 +32,17 @@
     }
   ],
   "application_metrics": {
-    "basis": "Initial mailbox review only; not exhaustive and not reconciled against a complete private application register",
-    "total_records": null,
-    "waiting_first_pass": null,
-    "sent_no_reply_unconfirmed": null,
-    "rejected_first_pass": null,
+    "basis": "Initial Gmail first-pass review on 2027-01-01; 46 records classified, not exhaustive and not reconciled against a complete private application register.",
+    "total_records": 46,
+    "waiting_first_pass": 19,
+    "sent_no_reply_unconfirmed": 12,
+    "rejected_first_pass": 15,
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
     "monthly_activity": [],
-    "display_status": "pending_reconciliation",
-    "display_note": "Application totals will appear after the private application register is reconciled. No incomplete mailbox count is presented as an application total."
+    "display_status": "preliminary_first_pass",
+    "display_note": "Preliminary mailbox classifications only. These are not verified submitted-application totals; sent/no-reply is kept separate from confirmed pending."
   },
   "changes": [],
   "ready_to_review": [],
