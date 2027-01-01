@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "content_updated_at": "2027-01-01",
-  "sources_checked_at": null,
-  "update_status": "Public-safe snapshot · source freshness only updates after verified employer checks",
+  "sources_checked_at": "2027-01-01",
+  "update_status": "Official-source sample reviewed on 2027-01-01; no new vacancy passed every hard gate and prior-application exclusion.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -24,7 +24,7 @@
     },
     {
       "title": "Application statistics",
-      "detail": "Application data remains a first-pass mailbox review. The Gmail search confirms additional recent sent applications and responses, but the mailbox search is not a complete application register; no reconciled funnel is published."
+      "detail": "Application records have not been reconciled against a complete private application register. Public totals, employer-level outcomes and conversion metrics are therefore withheld."
     },
     {
       "title": "Privacy",
@@ -32,11 +32,11 @@
     }
   ],
   "application_metrics": {
-    "basis": "First-pass Gmail mailbox review on 2027-01-01; preliminary and not exhaustive",
-    "total_records": 46,
-    "waiting_first_pass": 19,
-    "sent_no_reply_unconfirmed": 12,
-    "rejected_first_pass": 15,
+    "basis": "Initial mailbox review only; not exhaustive and not reconciled against a complete private application register",
+    "total_records": null,
+    "waiting_first_pass": null,
+    "sent_no_reply_unconfirmed": null,
+    "rejected_first_pass": null,
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
@@ -250,5 +250,13 @@
       "No A2 grammar during A1 lessons",
       "Netzwerk Neu A1 Kursbuch and Übungsbuch are structural references"
     ]
+  },
+  "job_search_audit": {
+    "review_date": "2027-01-01",
+    "scope": "Sample of current indexed Track A and Track B vacancies, with employer-source checks for shortlisted candidates.",
+    "result": "No new role was promoted to Ready or Verify First: reviewed candidates failed at least one hard gate, were closed/expired, were at a previously applied-to employer, or lacked sufficient official-source evidence.",
+    "published_ready": 0,
+    "published_verify_first": 0,
+    "rule": "A role is published only after official employer-source verification of paid status, master's-student eligibility, English sufficiency, work mode/location, hours and prior-application exclusion."
   }
 }
