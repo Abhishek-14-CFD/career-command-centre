@@ -3,27 +3,27 @@
 A lightweight, public-safe career dashboard published with GitHub Pages.
 
 ## Structure
-- `index.html` — responsive dashboard interface and client-side rendering.
-- `data.json` — public-safe content snapshot.
-- `scripts/validate_public_data.py` — validates the content schema and blocks common private application fields.
-- `.github/workflows/pages.yml` — validates and deploys the site on pushes and manual runs.
+- `index.html` — responsive four-section dashboard, job search/filter controls and aggregate application analytics.
+- `data.json` — public-safe content snapshot and aggregate metrics.
+- `scripts/validate_public_data.py` — validates schema, aggregate arithmetic, job eligibility gates and private-field exclusions.
+- `.github/workflows/pages.yml` — validates and deploys the site on pushes, manual runs and the configured daily schedule.
 
 ## Privacy boundary
-This repository and its GitHub Pages website are public. Never publish personal application records, employer-specific application statuses, email content, private follow-up details, personal contact information, or other confidential data here. The Applications page intentionally explains this boundary without exposing records.
+This repository and its GitHub Pages website are public. Individual application records, employer-specific statuses, email content, personal follow-up details, personal contact information and confidential data must never be published. The Applications page displays only aggregate first-pass mailbox statistics with an explicit unreconciled label. Interview and offer counts remain blank until verified.
 
-## Updating the dashboard
-A content update is made by replacing `data.json` with verified, public-safe information and committing it to `main`. Job opportunities must have an official HTTPS vacancy URL and a recorded verification date. Unverified leads belong in the verify-first lane, not the ready-to-review lane. Applied, rejected, expired, duplicate or otherwise excluded roles must not be presented as new opportunities.
+## Application metrics
+The current 46-record / 19 waiting / 12 sent-no-reply / 15 rejected figures come from an initial Gmail mailbox review on 1 January 2027. They are preliminary and not exhaustive. Silence is not treated as proof that an application remains pending. Reconcile against the private tracker before treating the metrics as final or calculating conversion rates.
 
-The current data file is a safe starter snapshot. It contains no live-verified vacancies and no personal application counts. Its source-check timestamp is intentionally blank because no fresh vacancy-source check is being claimed.
+## Job eligibility
+Ready-to-review roles must pass all hard gates: paid, master's-student eligible, English sufficient/German not mandatory, work-mode and location fit, hours fit, and not already applied to or excluded. Unknown facts go to Verify First; any failed hard gate excludes the role. Fit score (0–5) and evidence confidence are separate. Employer official vacancy URLs and actual source-check dates are required.
 
-## Reliability
-Every deployment validates the JSON before publishing. If validation fails, the deployment stops and the previous published site remains available. The website displays the last content-update date separately from the last source-verification date. A deployment alone is not evidence that job listings or application information were refreshed.
+Track A means 100% remote in Germany with no mandatory onsite attendance, including onboarding or occasional visits. Track B means paid hybrid work realistically commutable from Buxtehude. German-required roles are excluded unless explicitly requested.
+
+## Updating and reliability
+ChatGPT updates only public-safe data in this existing repository. The workflow validates the JSON before publishing. If validation fails, deployment stops and the previous published site remains available. A deployment alone is not evidence that vacancies were freshly researched. The source-check date must remain blank unless employer sources were actually opened and checked.
 
 ## Local validation
 Run:
 ```bash
 python3 scripts/validate_public_data.py
 ```
-
-
-Last repository rebuild: public-safe dashboard v2.
