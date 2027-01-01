@@ -6,7 +6,9 @@ A lightweight, public-safe career dashboard published from this repository with 
 - **Overview:** daily priorities, concise briefing, content/source freshness and pipeline counts.
 - **Job opportunities:** remote and hybrid tracks, filters, hard eligibility gates, evidence confidence, fit score and side-by-side comparison of up to three roles.
 - **Application performance:** aggregate status counts, verified funnel and monthly trends when reconciled. Preliminary mailbox categories are explicitly marked unreconciled; no response or conversion rates are calculated from them.
-- **Projects & skills:** evidence-led project status, next actions, skills and career focus.
+- **Projects:** portfolio and professional projects, evidence, status and next actions.
+- **Skills development:** a separate learning workspace for technical and professional capabilities, practice actions and evidence.
+- **German progress:** a dedicated A1-to-C1 learning plan with the agreed four-hour daily routine, two study sessions, 30-day A1 structure and assessment-based progress reporting.
 
 ## Career job-search rules
 - **Track A:** strictly 100% remote anywhere in Germany; no mandatory onsite attendance, onboarding or occasional visits.
