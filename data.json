@@ -120,7 +120,7 @@
       "status": "professional",
       "summary": "Approximately three years in automotive engineering across thermal management, external aerodynamics and cabin comfort.",
       "next_action": "Translate simulation, validation and scripting experience into industrial engineering proof points.",
-      "evidence": "Professional experience at Akkodis; do not disclose confidential customer or project information.",
+      "evidence": "Professional experience at Akkodis; no confidential customer or project information.",
       "skills": [
         "CAE / CFD",
         "STAR-CCM+",
@@ -148,7 +148,7 @@
     {
       "id": "python-analytics",
       "name": "Python & data analytics",
-      "category": "Technical skill",
+      "category": "Technical skills",
       "goal": "Strengthen pandas, NumPy and reproducible analysis for industrial and supply-chain problems.",
       "next_action": "Build and document one small, tested analysis from NorthStar data.",
       "evidence": "Python scripting experience exists; new analytics evidence is being developed."
@@ -156,7 +156,7 @@
     {
       "id": "sql-powerbi",
       "name": "SQL & Power BI",
-      "category": "Data skills",
+      "category": "Data and analytics skills",
       "goal": "Develop practical querying, modelling and dashboard skills.",
       "next_action": "Create a documented SQL analysis and a Power BI report using a clearly defined dataset.",
       "evidence": "Tools are available; portfolio evidence remains to be completed."
@@ -164,10 +164,18 @@
     {
       "id": "sap-enterprise-ai",
       "name": "SAP & Enterprise AI",
-      "category": "Enterprise technology",
+      "category": "Enterprise AI skills",
       "goal": "Build practical SAP Joule Studio and enterprise AI capability.",
       "next_action": "Continue hands-on practice and scenario-based assessment preparation.",
       "evidence": "Learning in progress; no certification completion is claimed."
+    },
+    {
+      "id": "industrial-engineering",
+      "name": "Industrial engineering",
+      "category": "Industrial engineering skills",
+      "goal": "Build capability in supply chain, procurement, logistics and production planning.",
+      "next_action": "Document one worked example that applies master's coursework to a supply chain or planning problem.",
+      "evidence": "M.Sc. Industrial Engineering studies in progress; portfolio evidence not yet recorded."
     },
     {
       "id": "german",
@@ -175,7 +183,7 @@
       "category": "Language development",
       "goal": "Progress from A1 foundations toward the long-term Goethe C1 objective.",
       "next_action": "Follow the two-session daily plan and record assessment-backed progress.",
-      "evidence": "A1 learning plan and prior 15% progress estimate; current mastery needs reassessment."
+      "evidence": "A1 learning plan in place; no assessment recorded yet."
     }
   ],
   "german_learning": {
@@ -187,7 +195,7 @@
     "session_2": "16:30–18:30 · Speaking & Listening",
     "weekly_target_hours": 28,
     "a1_target": "30 study days · 120 planned hours",
-    "progress_percent": 15,
+    "progress_percent": null,
     "study_days_completed": null,
     "latest_assessment": "Not recorded in this dashboard",
     "last_updated": "2027-01-01",
@@ -221,6 +229,21 @@
       "Reading and listening results",
       "Speaking and writing feedback",
       "Recurring mistakes and revision actions"
+    ],
+    "skill_progress": {
+      "grammar": null,
+      "vocabulary": null,
+      "reading_writing": null,
+      "speaking_listening": null
+    },
+    "history": [],
+    "lesson_rules": [
+      "Pathway: A1, then A2, B1, B2 and C1",
+      "Explain grammar in English first",
+      "Give German examples with English translations",
+      "Explain why each grammatical structure is used",
+      "No A2 grammar during A1 lessons",
+      "Netzwerk Neu A1 Kursbuch and Übungsbuch are structural references"
     ]
   }
 }
