@@ -2,7 +2,7 @@
   "schema_version": 3,
   "content_updated_at": "2027-01-02",
   "sources_checked_at": "2027-01-01",
-  "update_status": "Application reporting privacy correction prepared on 2027-01-02. Job-source freshness remains at the last recorded check; no new official vacancy checks are claimed in this update.",
+  "update_status": "Application reporting privacy safeguards and dashboard audit corrections prepared on 2027-01-02. Vacancy source freshness remains at the last recorded check; no new official vacancy checks are claimed.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -52,8 +52,8 @@
     },
     {
       "date": "2027-01-02",
-      "area": "Job intelligence",
-      "detail": "Reviewed official employer vacancy pages; no candidate promoted to Ready without all hard gates and prior-application exclusion evidence."
+      "area": "Vacancy freshness",
+      "detail": "No new official employer-source check was performed for this maintenance update. The source-check date remains 2027-01-01; no new vacancy review is claimed."
     }
   ],
   "ready_to_review": [],
@@ -496,7 +496,15 @@
       "Hours compatible",
       "Not previously applied to or excluded"
     ],
-    "scoring": "Fit score (0–5) is separate from evidence confidence. A ready role must pass every hard gate."
+    "scoring": "Fit score (0–5) is separate from evidence confidence. A ready role must pass every hard gate.",
+    "source_freshness_days": 7,
+    "source_requirements": [
+      "Direct official employer vacancy page checked",
+      "Actual source_checked_at and verified_at dates",
+      "Source domain matches vacancy URL",
+      "Track B includes commute-feasibility evidence",
+      "Five 0–5 fit dimensions and written rationale"
+    ]
   },
   "skills_development": [
     {

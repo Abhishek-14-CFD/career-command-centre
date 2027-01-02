@@ -34,7 +34,7 @@ Project status is descriptive and evidence-led. The dashboard distinguishes prof
 
 ## Reliability and publishing
 - data.json is the public content source.
-- scripts/validate_public_data.py validates schema, date formats, aggregate arithmetic, job gates, project records and blocked private fields.
+- scripts/validate_public_data.py validates schema, dates, aggregate arithmetic, official vacancy evidence and freshness, fit scoring, job gates, project records and public-data privacy patterns.
 - .github/workflows/pages.yml validates and deploys on pushes, manual runs and a daily scheduled deployment at 07:30 UTC.
 - The daily GitHub Actions schedule deploys the latest committed data; it does not itself research vacancies or create new career information.
 - The daily Career Command Centre update automation is responsible for checking sources and committing public-safe updates. A source-check date must remain null unless employer sources were actually opened and checked.
@@ -48,9 +48,9 @@ Run:
 ## Current files
 - index.html — responsive dashboard and client-side interactions.
 - data.json — public-safe snapshot, aggregate metrics, job lanes, career focus and project records.
-- scripts/validate_public_data.py — deployment data validation.
+- scripts/validate_public_data.py — deployment data and privacy validation.
 - .github/workflows/pages.yml — GitHub Pages publishing workflow.
 
 ## Phase 7 quality assurance
 
-The Phase 7 browser workflow checks all six navigation areas at desktop, tablet and mobile viewports, verifies job filters and the empty comparison state, confirms application totals remain withheld, checks project and German empty states, and fails on browser-console errors, failed requests or horizontal page overflow. The page includes a keyboard skip link, visible focus styles and a live publishing-status announcement.
+The browser workflow checks all six navigation areas at desktop, tablet and mobile viewports, job filters, application withholding, data-driven project counts, project detail/back navigation, German empty state, reduced-motion behaviour and horizontal overflow. It fails on browser-console errors and failed requests. The page includes a keyboard skip link, visible focus styles and a live publishing-status announcement.

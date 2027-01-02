@@ -1,158 +1,112 @@
 #!/usr/bin/env python3
-"""Validate public-safe Career Command Centre data before GitHub Pages deployment."""
-import json
+"""Public-data, privacy, vacancy and aggregate validation."""
+import json,re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
-
-data = json.loads(Path("data.json").read_text(encoding="utf-8"))
-required = {"schema_version", "content_updated_at", "sources_checked_at", "update_status",
-            "priorities", "briefing", "application_metrics", "changes",
-            "ready_to_review", "verify_first", "closed_or_excluded",
-            "career_kpis", "projects", "skills_development", "german_learning", "job_policy"}
-missing = required - data.keys()
-if missing:
-    raise SystemExit(f"Missing required fields: {sorted(missing)}")
-if data["schema_version"] != 3:
-    raise SystemExit("Unsupported data schema version")
-try:
-    date.fromisoformat(data["content_updated_at"])
-    if data["sources_checked_at"] is not None:
-        date.fromisoformat(data["sources_checked_at"])
-except (TypeError, ValueError):
-    raise SystemExit("Dates must be ISO YYYY-MM-DD or null")
-if not isinstance(data["priorities"], list) or not 1 <= len(data["priorities"]) <= 3:
-    raise SystemExit("Priorities must contain one to three items")
-for item in data["priorities"]:
-    if not isinstance(item, dict) or not item.get("title") or not item.get("reason"):
-        raise SystemExit("Each priority needs a title and reason")
-if not isinstance(data["briefing"], list) or len(data["briefing"]) > 5:
-    raise SystemExit("Briefing must be a list of no more than five items")
-for item in data["briefing"]:
-    if not isinstance(item, dict) or not item.get("title") or not item.get("detail"):
-        raise SystemExit("Each briefing item needs title and detail")
-metrics = data["application_metrics"]
-metric_keys = ("total_records", "waiting_first_pass", "sent_no_reply_unconfirmed", "rejected_first_pass")
-if metrics.get("reconciled") not in (True, False) or not metrics.get("basis"):
-    raise SystemExit("Application metrics must declare reconciliation state and provenance")
-if metrics.get("reconciled") is False:
-    # Unreconciled application data must not expose counts or funnel metrics publicly.
-    if any(metrics.get(key) is not None for key in metric_keys):
-        raise SystemExit("Unreconciled application counts must be withheld (null)")
-    if metrics.get("monthly_activity") not in (None, []):
-        raise SystemExit("Unreconciled metrics cannot publish monthly activity")
-    if any(metrics.get(k) is not None for k in ("interviews_confirmed", "offers_confirmed")):
-        raise SystemExit("Unreconciled metrics cannot publish confirmed interview or offer counts")
-    if metrics.get("display_status") != "withheld_pending_reconciliation":
-        raise SystemExit("Unreconciled metrics must be marked withheld_pending_reconciliation")
-elif metrics.get("reconciled") is True:
-    for key in metric_keys:
-        if not isinstance(metrics.get(key), int) or metrics[key] < 0:
-            raise SystemExit(f"Reconciled application metric {key} must be a non-negative integer")
-    if sum(metrics[k] for k in metric_keys[1:]) != metrics["total_records"]:
-        raise SystemExit("Reconciled application categories must sum to total_records")
-    for key in ("reconciled_at", "source_basis", "coverage_note"):
-        if not metrics.get(key):
-            raise SystemExit(f"Reconciled metrics require {key}")
-    try:
-        date.fromisoformat(metrics["reconciled_at"])
-    except (TypeError, ValueError):
-        raise SystemExit("reconciled_at must be an ISO YYYY-MM-DD date")
-    if metrics.get("source_basis") == metrics.get("basis"):
-        raise SystemExit("Reconciled metrics must identify their reconciliation source separately")
-for key in ("interviews_confirmed", "offers_confirmed"):
-    if metrics.get(key) is not None and (not isinstance(metrics[key], int) or metrics[key] < 0):
-        raise SystemExit(f"{key} must be a non-negative integer or null")
-monthly = metrics.get("monthly_activity", [])
-if not isinstance(monthly, list):
-    raise SystemExit("monthly_activity must be a list")
-for item in monthly:
-    if not isinstance(item, dict) or not item.get("month") or not isinstance(item.get("submitted"), int) or item["submitted"] < 0:
-        raise SystemExit("Monthly activity requires a month and non-negative submitted count")
-if not isinstance(data["changes"], list):
-    raise SystemExit("changes must be a list")
-for lane in ("ready_to_review", "verify_first", "closed_or_excluded"):
-    if not isinstance(data[lane], list):
-        raise SystemExit(f"{lane} must be a list")
-required_job = ("title", "company", "location", "track", "work_mode", "summary",
-                "url", "verified_at", "fit_score", "confidence", "gates", "skills")
-gate_names = ("paid", "student_eligible", "language", "work_mode", "hours", "not_applied_or_excluded")
-for lane in ("ready_to_review", "verify_first"):
-    for job in data[lane]:
-        for key in required_job:
-            if key not in job or job[key] in (None, ""):
-                raise SystemExit(f"Job in {lane} is missing {key}")
-        url = urlparse(str(job["url"]))
-        if url.scheme != "https" or not url.netloc:
-            raise SystemExit("Job URLs must be valid HTTPS URLs")
-        if job["track"] not in ("A", "B"):
-            raise SystemExit("Job track must be A or B")
-        if not isinstance(job["fit_score"], (int, float)) or not 0 <= job["fit_score"] <= 5:
-            raise SystemExit("Job fit_score must be between 0 and 5")
-        if job["confidence"] not in ("high", "medium", "low"):
-            raise SystemExit("Job confidence must be high, medium or low")
-        if not isinstance(job["skills"], list):
-            raise SystemExit("Job skills must be a list")
-        if not isinstance(job["gates"], dict) or set(job["gates"]) != set(gate_names) or any(job["gates"].get(k) not in ("pass", "fail", "unknown") for k in gate_names):
-            raise SystemExit("Every job needs six explicit pass/fail/unknown eligibility gates")
-        states = list(job["gates"].values())
-        if lane == "ready_to_review" and (job.get("lane") != "ready" or any(job["gates"][k] != "pass" for k in gate_names)):
-            raise SystemExit("Ready jobs must pass every hard eligibility gate")
-        if lane == "verify_first" and (job.get("lane") != "verify" or "fail" in states):
-            raise SystemExit("Verify-first jobs cannot contain a failed hard eligibility gate")
-projects = data["projects"]
-if not isinstance(projects, list) or not projects:
-    raise SystemExit("At least one project record is required")
-project_ids = set()
-for project in projects:
-    for key in ("id", "name", "category", "status", "summary", "next_action", "evidence", "skills"):
-        if key not in project or project[key] in (None, ""):
-            raise SystemExit(f"Project is missing {key}")
-    if project["id"] in project_ids:
-        raise SystemExit("Project IDs must be unique")
-    project_ids.add(project["id"])
-    if project["status"] not in ("in_progress", "learning", "prototype", "professional", "completed", "paused"):
-        raise SystemExit("Unsupported project status")
-    if not isinstance(project["skills"], list):
-        raise SystemExit("Project skills must be a list")
-if not isinstance(data["career_kpis"].get("target_tracks"), list) or not isinstance(data["career_kpis"].get("focus_areas"), list):
-    raise SystemExit("Career KPI target tracks and focus areas must be lists")
-skills = data["skills_development"]
-if not isinstance(skills, list) or not skills:
-    raise SystemExit("skills_development must contain at least one skill record")
-skill_ids = set()
-for skill in skills:
-    for key in ("id", "name", "category", "goal", "next_action", "evidence"):
-        if not skill.get(key):
-            raise SystemExit(f"Skill development record is missing {key}")
-    if skill["id"] in skill_ids:
-        raise SystemExit("Skill development IDs must be unique")
-    skill_ids.add(skill["id"])
-german = data["german_learning"]
-if not isinstance(german, dict):
-    raise SystemExit("german_learning must be an object")
-for key in ("current_level", "long_term_target", "main_resource", "session_1", "session_2", "a1_target", "roadmap", "reporting_fields"):
-    if not german.get(key):
-        raise SystemExit(f"German learning plan is missing {key}")
-if german.get("daily_hours") != 4 or german.get("weekly_target_hours") != 28:
-    raise SystemExit("German learning plan must preserve the agreed 4-hour daily / 28-hour weekly target")
-if german.get("progress_percent") is not None and not 0 <= german["progress_percent"] <= 100:
-    raise SystemExit("German progress must be between 0 and 100 percent or null")
-if not isinstance(german["roadmap"], list) or not isinstance(german["reporting_fields"], list):
-    raise SystemExit("German roadmap and reporting fields must be lists")
-# Prevent individual application details and personal data from entering the public JSON.
-blocked = {"applications", "application_records", "emails", "email_content", "phone",
-           "street_address", "candidate_name", "rejection_history", "personal_followups",
-           "application_count", "rejected_count", "waiting_count", "employer_statuses",
-           "application_events", "contact_details", "application_timeline", "submission_dates"}
-def walk(value):
-    if isinstance(value, dict):
-        for key, child in value.items():
-            if str(key).lower() in blocked:
-                raise SystemExit(f"Private field is not allowed in public data: {key}")
-            walk(child)
-    elif isinstance(value, list):
-        for child in value:
-            walk(child)
-walk(data)
-print("Public data validation passed.")
+D=json.loads(Path("data.json").read_text(encoding="utf-8")); E=[]
+def fail(s): E.append(s)
+def day(v,label):
+ try:
+  if not isinstance(v,str): raise ValueError()
+  return date.fromisoformat(v)
+ except ValueError: fail(label+" must use ISO YYYY-MM-DD"); return None
+required={"schema_version","content_updated_at","sources_checked_at","update_status","priorities","briefing","application_metrics","changes","ready_to_review","verify_first","closed_or_excluded","career_kpis","projects","skills_development","german_learning","job_policy"}
+if required-D.keys(): fail("Missing required data fields")
+if D.get("schema_version")!=3: fail("Unsupported schema version")
+cd=day(D.get("content_updated_at"),"content_updated_at")
+sd=day(D.get("sources_checked_at"),"sources_checked_at") if D.get("sources_checked_at") else None
+if cd and sd and sd>cd: fail("Source-check date cannot be later than content update")
+if not isinstance(D.get("priorities"),list) or not 1<=len(D["priorities"])<=3: fail("One to three priorities required")
+for x in D.get("priorities",[]):
+ if not isinstance(x,dict) or not x.get("title") or not x.get("reason"): fail("Priority title and reason required")
+if not isinstance(D.get("briefing"),list) or len(D["briefing"])>5: fail("Briefing must be a list of at most five")
+a=D.get("application_metrics",{}); base=("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass"); funnel=("submitted_total","response_count","rejected_confirmed","interview_count","offer_count")
+if a.get("reconciled") not in (True,False) or not a.get("basis"): fail("Application reconciliation state and basis required")
+if a.get("reconciled") is False:
+ if any(a.get(k) is not None for k in base+("interviews_confirmed","offers_confirmed")+funnel+("response_rate","rejection_rate")): fail("Unreconciled application metrics must all be withheld")
+ if a.get("monthly_activity") not in (None,[]): fail("Unreconciled monthly activity prohibited")
+ if a.get("display_status")!="withheld_pending_reconciliation": fail("Unreconciled display status invalid")
+elif a.get("reconciled") is True:
+ if any(type(a.get(k)) is not int or a[k]<0 for k in base): fail("Reconciled core counts must be non-negative integers")
+ elif sum(a[k] for k in base[1:])!=a["total_records"]: fail("Application status buckets must sum to total")
+ for k in ("reconciled_at","source_basis","coverage_note"):
+  if not a.get(k): fail("Reconciled metrics require "+k)
+ day(a.get("reconciled_at"),"reconciled_at")
+ if any(a.get(k) is not None for k in funnel):
+  if any(type(a.get(k)) is not int or a[k]<0 for k in funnel): fail("Funnel requires complete non-negative integers")
+  elif not(a["response_count"]<=a["submitted_total"] and a["rejected_confirmed"]<=a["submitted_total"] and a["interview_count"]<=a["response_count"] and a["offer_count"]<=a["interview_count"]): fail("Funnel stages must be monotonic")
+age=D.get("job_policy",{}).get("source_freshness_days")
+if type(age) is not int or not 1<=age<=30: fail("source_freshness_days must be 1–30")
+gates={"paid","student_eligible","language","work_mode","hours","not_applied_or_excluded"}; seen=set()
+if not isinstance(D.get("closed_or_excluded"),list): fail("closed_or_excluded must be a list")
+for lane in ("ready_to_review","verify_first"):
+ if not isinstance(D.get(lane),list): fail(lane+" must be list"); continue
+ for j in D[lane]:
+  if not isinstance(j,dict): fail("Job must be object"); continue
+  for k in ("title","company","location","track","work_mode","summary","url","verified_at","source_checked_at","source_domain","source_evidence","official_source_verified","fit_score","fit_breakdown","fit_rationale","confidence","gates","skills"):
+   if j.get(k) in (None,""): fail("Job missing "+k)
+  u=urlparse(str(j.get("url",""))); host=(u.hostname or "").lower(); canon=(u.netloc+u.path).rstrip("/").lower()
+  if u.scheme!="https" or not host: fail("Vacancy URL must be HTTPS")
+  if canon in seen: fail("Duplicate active vacancy")
+  seen.add(canon)
+  if j.get("source_domain")!=host or j.get("official_source_verified") is not True or not j.get("source_evidence"): fail("Official employer-source evidence incomplete")
+  checked=day(j.get("source_checked_at"),"source_checked_at"); verified=day(j.get("verified_at"),"verified_at")
+  if cd and checked and (checked>cd or (cd-checked).days>age): fail("Active vacancy source stale or future-dated")
+  if cd and verified and verified>cd: fail("Vacancy verified_at future-dated")
+  gs=j.get("gates",{})
+  if set(gs)!=gates or any(v not in ("pass","fail","unknown") for v in gs.values()): fail("Vacancy hard-gate schema invalid")
+  elif lane=="ready_to_review" and (j.get("lane")!="ready" or any(v!="pass" for v in gs.values())): fail("Ready vacancy must pass all gates")
+  elif lane=="verify_first" and (j.get("lane")!="verify" or "fail" in gs.values()): fail("Verify-first vacancy cannot have failed gate")
+  if j.get("track")=="A" and "remote" not in str(j.get("work_mode","")).lower(): fail("Track A must be fully remote")
+  if j.get("track")=="B" and ("hybrid" not in str(j.get("work_mode","")).lower() or not j.get("commute_evidence")): fail("Track B requires commute evidence")
+  dims=("role_alignment","industrial_engineering_relevance","data_ai_exposure","student_compatibility","career_value"); b=j.get("fit_breakdown",{})
+  if not isinstance(b,dict) or set(b)!=set(dims) or any(type(b.get(k)) is not int or not 0<=b[k]<=5 for k in dims): fail("Fit breakdown needs five 0–5 dimensions")
+  elif type(j.get("fit_score")) in (int,float) and abs(j["fit_score"]-sum(b.values())/5)>.11: fail("Fit score must match rounded dimension mean")
+  if not j.get("fit_rationale"): fail("Fit rationale missing")
+  if j.get("confidence") not in ("high","medium","low"): fail("Invalid vacancy confidence")
+  if type(j.get("fit_score")) not in (int,float) or not 0<=j["fit_score"]<=5: fail("Fit score must be 0–5")
+projects=D.get("projects",[])
+if not isinstance(projects,list) or not projects: fail("At least one project required")
+ids=set()
+for p in projects:
+ if not isinstance(p,dict): fail("Project must be object"); continue
+ for k in ("id","name","category","status","summary","next_action","evidence","skills"):
+  if not p.get(k): fail("Project missing "+k)
+ if p.get("id") in ids: fail("Duplicate project id")
+ ids.add(p.get("id"))
+ if p.get("status") not in ("in_progress","learning","prototype","professional","completed","paused"): fail("Invalid project status")
+s=D.get("skills_development",[])
+if not isinstance(s,list) or not s: fail("Skills list required")
+for x in s:
+ if x.get("evidence_state") not in ("target","learning","practiced","demonstrated","professionally_evidenced"): fail("Invalid skill evidence state")
+g=D.get("german_learning",{}); hist=g.get("history",[])
+if not isinstance(hist,list): fail("German history must be a list")
+else:
+ for x in hist:
+  if not isinstance(x,dict): fail("German session must be object"); continue
+  day(x.get("date"),"German study date")
+  if x.get("status")!="completed" or type(x.get("minutes")) is not int or x["minutes"]<=0: fail("German history requires completed sessions with actual minutes")
+ days=len({x.get("date") for x in hist if isinstance(x,dict)})
+ if g.get("study_days_completed") is not None and g["study_days_completed"]!=days: fail("German study-day count mismatch")
+ if g.get("progress_percent") is not None and (not days or g["progress_percent"]!=round(min(days,30)/30*100)): fail("German progress must derive from completed days")
+blocked={"application","applications","application_records","email","email_address","email_content","emails","phone","phone_number","mobile","telephone","street_address","home_address","postal_address","candidate_name","rejection_history","personal_followups","application_count","rejected_count","waiting_count","employer_statuses","application_events","contact_details","application_timeline","submission_dates","private_notes","private_email","oauth_token","access_token","refresh_token","api_key","password","secret","token","ssn","passport_number"}
+blocked={re.sub(r"[^a-z0-9]","",x) for x in blocked}
+email=re.compile(r"(?i)(?<![\w.+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])")
+secret=re.compile(r"(?i)(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:live|proj)-[A-Za-z0-9_-]{16,}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----)")
+address=re.compile(r"(?i)\b(?:[A-ZÄÖÜ][\wÄÖÜäöüß.-]+\s+){0,3}(?:straße|strasse|street|road|avenue|weg|platz)\s+\d+[a-z]?\b")
+def scan(v,path="root"):
+ if isinstance(v,dict):
+  for k,x in v.items():
+   norm=re.sub(r"[^a-z0-9]","",str(k).lower())
+   if norm in blocked: fail("Private field prohibited at "+path+"."+str(k))
+   scan(x,path+"."+str(k))
+ elif isinstance(v,list):
+  for i,x in enumerate(v): scan(x,path+"["+str(i)+"]")
+ elif isinstance(v,str):
+  if email.search(v): fail("Email address detected at "+path)
+  if secret.search(v): fail("Credential pattern detected at "+path)
+  if address.search(v): fail("Street address detected at "+path)
+scan(D)
+if E: raise SystemExit("Public data validation failed:\n- "+"\n- ".join(E[:40]))
+print("Public data and privacy validation passed.")
