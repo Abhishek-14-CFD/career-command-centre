@@ -24,14 +24,13 @@ try{for(const v of [{name:"desktop",width:1440,height:900},{name:"tablet",width:
  if(await page.locator("#compareBtn").isDisabled())throw Error(v.name+": comparison did not enable for two jobs");
  await page.locator("#compareBtn").click();if(!(await page.locator("#comparison .card").isVisible()))throw Error(v.name+": comparison panel did not render");
  await page.locator('.nav button[data-page="applications"]').click();
- if((await page.locator("#appQuality").innerText()).trim()!=="First-pass mailbox review · not reconciled")throw Error(v.name+": first-pass status incorrect");
- for(const [id,value] of [["#appTotal","46"],["#appWaiting","19"],["#appRejected","15"]])if((await page.locator(id).innerText()).trim()!==value)throw Error(v.name+": first-pass aggregate missing "+id);
- for(const id of ["#appInterviews","#appInterviewsDetail","#appOffers"])if((await page.locator(id).innerText()).trim()!=="—")throw Error(v.name+": unverified interview/offer count exposed "+id);
- const chartText=await page.locator("#appChart").innerText();for(const label of ["Waiting","Sent · no reply","Rejected","19","12","15"])if(!chartText.includes(label))throw Error(v.name+": first-pass distribution missing "+label);
- if((await page.locator("#applicationStatus").textContent()).trim()!=="First-pass snapshot")throw Error(v.name+": overview application status inconsistent");
+ if((await page.locator("#appQuality").innerText()).trim()!=="Private reconciliation pending")throw Error(v.name+": private reconciliation status incorrect");
+ for(const id of ["#appTotal","#appWaiting","#appNoReply","#appRejected","#appInterviews","#appInterviewsDetail","#appOffers"])if((await page.locator(id).innerText()).trim()!=="—")throw Error(v.name+": unreconciled application metric exposed "+id);
+ const chartText=await page.locator("#appChart").innerText();if(!chartText.includes("Application totals withheld"))throw Error(v.name+": withheld application empty state missing");
+ if((await page.locator("#applicationStatus").textContent()).trim()!=="Reconciliation pending")throw Error(v.name+": overview application status inconsistent");
  await page.locator('.nav button[data-page="projects"]').click();if(await page.locator("#projectList .project").count()!==5)throw Error(v.name+": expected five projects");if((await page.locator("#projectRecordCount").innerText()).trim()!=="5")throw Error(v.name+": project count is not data-driven");
  await page.locator('#projectList [data-project="northstar"]').click();if(!(await page.locator("#projectDetail").isVisible()))throw Error(v.name+": project detail did not open");await page.locator("#backProjects").click();if(!(await page.locator("#projectList").isVisible()))throw Error(v.name+": back navigation failed");
  await page.locator('.nav button[data-page="german"]').click();if(!(await page.locator("#germanHistory").innerText()).toLowerCase().includes("not yet recorded"))throw Error(v.name+": German empty state missing");
  const o=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));if(o.body>o.viewport+1)throw Error(v.name+": horizontal overflow "+JSON.stringify(o));await page.close();
- }if(errors.length)throw Error(errors.join("\n"));console.log("Dashboard regression tests passed: populated remote/hybrid job cards, source evidence and freshness, fit rationale, filters, two-role comparison, six sections, first-pass aggregate application metrics, project navigation, German empty state, reduced motion and responsive overflow.");
+ }if(errors.length)throw Error(errors.join("\n"));console.log("Dashboard regression tests passed: populated remote/hybrid job cards, source evidence and freshness, fit rationale, filters, two-role comparison, six sections, withheld unreconciled application metrics, project navigation, German empty state, reduced motion and responsive overflow.");
 }finally{await browser.close();}
