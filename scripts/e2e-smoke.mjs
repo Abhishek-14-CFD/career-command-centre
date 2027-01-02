@@ -18,7 +18,7 @@ try{for(const v of [{name:"desktop",width:1440,height:900},{name:"tablet",width:
  if(await page.locator("#jobList .job").count()!==1)throw Error(v.name+": remote job fixture/filter failed");
  const card=page.locator("#jobList .job").first();
  for(const text of ["Source checked 2027-01-02","Official source verified","Direct supply-chain analytics fit","Employer careers page"])if(!(await card.innerText()).includes(text))throw Error(v.name+": job evidence missing "+text);
- await page.locator("#trackFilter").selectOption("all");
+ await page.locator("#trackFilter").selectOption("all");await page.locator("#jobSearch").fill("");
  if(await page.locator("#jobList .job").count()!==2)throw Error(v.name+": hybrid job fixture/filter failed");
  await page.locator('#jobList input[data-compare="fixture-remote"]').check();await page.locator('#jobList input[data-compare="fixture-hybrid"]').check();
  if(await page.locator("#compareBtn").isDisabled())throw Error(v.name+": comparison did not enable for two jobs");
@@ -26,7 +26,7 @@ try{for(const v of [{name:"desktop",width:1440,height:900},{name:"tablet",width:
  await page.locator('.nav button[data-page="applications"]').click();
  if((await page.locator("#appQuality").innerText()).trim()!=="Private reconciliation pending")throw Error(v.name+": privacy status incorrect");
  for(const id of ["#appTotal","#appRejected","#appInterviews","#appInterviewsDetail","#appOffers"])if((await page.locator(id).innerText()).trim()!=="—")throw Error(v.name+": unreconciled count exposed "+id);
- if((await page.locator("#applicationStatus").innerText()).trim()!=="Reconciliation pending")throw Error(v.name+": overview application status inconsistent");
+ if((await page.locator("#applicationStatus").textContent()).trim()!=="Reconciliation pending")throw Error(v.name+": overview application status inconsistent");
  await page.locator('.nav button[data-page="projects"]').click();if(await page.locator("#projectList .project").count()!==5)throw Error(v.name+": expected five projects");if((await page.locator("#projectRecordCount").innerText()).trim()!=="5")throw Error(v.name+": project count is not data-driven");
  await page.locator('#projectList [data-project="northstar"]').click();if(!(await page.locator("#projectDetail").isVisible()))throw Error(v.name+": project detail did not open");await page.locator("#backProjects").click();if(!(await page.locator("#projectList").isVisible()))throw Error(v.name+": back navigation failed");
  await page.locator('.nav button[data-page="german"]').click();if(!(await page.locator("#germanHistory").innerText()).toLowerCase().includes("not yet recorded"))throw Error(v.name+": German empty state missing");
