@@ -23,10 +23,16 @@ for x in D.get("priorities",[]):
 if not isinstance(D.get("briefing"),list) or len(D["briefing"])>5: fail("Briefing must be a list of at most five")
 a=D.get("application_metrics",{}); base=("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass"); funnel=("submitted_total","response_count","rejected_confirmed","interview_count","offer_count")
 if a.get("reconciled") not in (True,False) or not a.get("basis"): fail("Application reconciliation state and basis required")
-if a.get("reconciled") is False:
- if any(a.get(k) is not None for k in base+("interviews_confirmed","offers_confirmed")+funnel+("response_rate","rejection_rate")): fail("Unreconciled application metrics must all be withheld")
+if a.get("reconciled") is False and a.get("display_status")=="first_pass_unreconciled":
+ if any(type(a.get(k)) is not int or a[k]<0 for k in base): fail("First-pass core counts must be non-negative integers")
+ elif sum(a[k] for k in base[1:])!=a["total_records"]: fail("First-pass status buckets must sum to total")
+ if any(a.get(k) is not None for k in ("interviews_confirmed","offers_confirmed")+funnel+("response_rate","rejection_rate")): fail("Unverified interview, offer and funnel metrics must remain null")
  if a.get("monthly_activity") not in (None,[]): fail("Unreconciled monthly activity prohibited")
- if a.get("display_status")!="withheld_pending_reconciliation": fail("Unreconciled display status invalid")
+ if not a.get("coverage_note"): fail("First-pass metrics require a coverage note")
+elif a.get("reconciled") is False:
+ if any(a.get(k) is not None for k in base+("interviews_confirmed","offers_confirmed")+funnel+("response_rate","rejection_rate")): fail("Withheld application metrics must remain null")
+ if a.get("monthly_activity") not in (None,[]): fail("Unreconciled monthly activity prohibited")
+ if a.get("display_status")!="withheld_pending_reconciliation": fail("Withheld display status invalid")
 elif a.get("reconciled") is True:
  if any(type(a.get(k)) is not int or a[k]<0 for k in base): fail("Reconciled core counts must be non-negative integers")
  elif sum(a[k] for k in base[1:])!=a["total_records"]: fail("Application status buckets must sum to total")
