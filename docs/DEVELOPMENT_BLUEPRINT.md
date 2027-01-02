@@ -3,7 +3,7 @@
 **Repository:** `Abhishek-14-CFD/career-command-centre`  
 **Hosting:** GitHub Pages  
 **Architecture baseline:** Static HTML, CSS and vanilla JavaScript; `data.json` as the public-safe content source.  
-**Status:** Blueprint approved for phased execution; implementation has not started beyond this document.
+**Status:** Phases 2–7 have been implemented incrementally; audit remediation is tracked on `fix/full-dashboard-audit-2027-01-02` pending CI and review.
 
 ## 1. Product objective
 
@@ -208,6 +208,8 @@ Treat all source data as untrusted. Validate types, lengths, URLs, dates and enu
 
 ## 8. Current baseline
 
+**Audit correction (2027-01-02):** Active vacancies require direct official-employer source verification, matching source domain, evidence note, source-check timestamp no older than the configurable seven-day policy, five-dimension fit rationale and commute evidence for Track B. Reconciled application funnels require complete, monotonic counts. Project counts are rendered from data, not hardcoded.
+
 At blueprint creation:
 - The six-page static dashboard is deployed on GitHub Pages.
 - `index.html` and `data.json` are the current application and data sources.
@@ -217,6 +219,15 @@ At blueprint creation:
 - German learning structure exists; assessed progress is not currently recorded.
 - Existing HTML, public-data and JavaScript checks run in GitHub Actions.
 
-## 9. Definition of done
+## 9. Remediation notes
+
+- Public-data validation checks blocked private field names, email-like values, common credential formats and street-address patterns.
+- Active vacancies require official employer evidence, matching source domain, fresh timestamps, hard-gate decisions and explainable fit scoring.
+- Application metrics remain withheld until reconciliation; funnel stages must be complete and monotonic before rates are rendered.
+- Project counts and application status are data-driven; in-progress workstreams do not receive invented percentage bars.
+- Browser checks cover project detail navigation, application withholding, reduced-motion mode and responsive overflow.
+- Historical Git commit author metadata cannot be retroactively changed by this remediation; future commits should use GitHub's verified `noreply` address.
+
+## 10. Definition of done
 
 The project is complete only when each phase has passed its acceptance criteria, deployment is successful, the live site has been visually verified, privacy checks pass, and the user has received a concise release report. Do not mark a phase complete based solely on code commits or green CI.
