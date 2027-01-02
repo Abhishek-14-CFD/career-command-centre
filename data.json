@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "content_updated_at": "2027-01-02",
-  "sources_checked_at": "2027-01-02",
-  "update_status": "Daily review on 2027-01-02: current official vacancy pages reviewed; no role is promoted to Ready because prior-application exclusion and/or one or more eligibility gates remain unverified.",
+  "sources_checked_at": "2027-01-01",
+  "update_status": "Application reporting privacy correction prepared on 2027-01-02. Job-source freshness remains at the last recorded check; no new official vacancy checks are claimed in this update.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -19,8 +19,8 @@
   ],
   "briefing": [
     {
-      "title": "Job-source review · 2027-01-02",
-      "detail": "Official employer listings were checked. Hamburg roles with missing prior-application exclusion evidence or other unresolved hard gates remain unlisted until privately verified; no 100% remote role passed all gates."
+      "title": "Vacancy freshness",
+      "detail": "No new official vacancy-source check is recorded in this maintenance run. Treat job lists as unchanged from the last recorded source check."
     },
     {
       "title": "Application statistics",
@@ -623,11 +623,11 @@
     }
   },
   "job_search_audit": {
-    "review_date": "2027-01-02",
-    "scope": "Official employer vacancy pages reviewed for strictly remote Germany and paid hybrid Hamburg/commutable working-student roles.",
-    "result": "No role promoted to Ready. Roles with German-language requirements or unresolved eligibility/prior-application gates were excluded from public active shortlists.",
+    "review_date": "2027-01-01",
+    "scope": "Sample of current indexed Track A and Track B vacancies, with employer-source checks for shortlisted candidates.",
+    "result": "No new role was promoted to Ready or Verify First: reviewed candidates failed at least one hard gate, were closed/expired, were at a previously applied-to employer, or lacked sufficient official-source evidence.",
     "published_ready": 0,
     "published_verify_first": 0,
-    "rule": "Only roles with verified official-source evidence for every hard gate and confirmed prior-application exclusion may be published."
+    "rule": "A role is published only after official employer-source verification of paid status, master's-student eligibility, English sufficiency, work mode/location, hours and prior-application exclusion."
   }
 }
