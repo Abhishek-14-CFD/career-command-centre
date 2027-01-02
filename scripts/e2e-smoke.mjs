@@ -28,8 +28,8 @@ try {
     if (!(await page.locator("#compareBtn").isDisabled())) throw new Error(viewport.name + ": compare should be disabled with no eligible job cards");
     await page.locator('.nav button[data-page="applications"]').click();
     await page.locator("#applications").waitFor({ state: "visible" });
-    if (!(await page.locator("#appQuality").innerText()).includes("withheld pending reconciliation")) throw new Error(viewport.name + ": unreconciled application status is not shown");
-    if ((await page.locator("#appTotal").innerText()).trim() !== "46" || (await page.locator("#appRejected").innerText()).trim() !== "15") throw new Error(viewport.name + ": preliminary application counts are not displayed correctly");
+    if (!(await page.locator("#appQuality").innerText()).includes("Pending reconciliation")) throw new Error(viewport.name + ": unreconciled application status is not shown");
+    if ((await page.locator("#appTotal").innerText()).trim() !== "—" || (await page.locator("#appRejected").innerText()).trim() !== "—") throw new Error(viewport.name + ": unreconciled application counts must be withheld");
     await page.locator('.nav button[data-page="projects"]').click();
     await page.locator("#projects").waitFor({ state: "visible" });
     if (await page.locator("#projectList .project").count() < 1) throw new Error(viewport.name + ": project cards did not render");
