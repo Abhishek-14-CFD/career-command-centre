@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "content_updated_at": "2027-01-02",
-  "sources_checked_at": "2027-01-01",
-  "update_status": "Application reporting privacy safeguards and dashboard audit corrections prepared on 2027-01-02. Vacancy source freshness remains at the last recorded check; no new official vacancy checks are claimed.",
+  "sources_checked_at": "2027-01-02",
+  "update_status": "Public dashboard privacy correction and official vacancy-source review completed on 2027-01-02. No vacancy met every publication gate with prior-application exclusion confirmed. Application metrics remain withheld pending complete private reconciliation.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -19,42 +19,54 @@
   ],
   "briefing": [
     {
-      "title": "Vacancy freshness",
-      "detail": "No new official vacancy-source check is recorded in this maintenance run. Treat job lists as unchanged from the last recorded source check."
+      "title": "Vacancies checked",
+      "detail": "Official employer listings were reviewed for both 100% remote Germany and Hamburg-area hybrid roles. No candidate was published because at least one hard gate or prior-application exclusion could not be confirmed."
     },
     {
-      "title": "Application statistics",
-      "detail": "The available 46-record first-pass Gmail snapshot is now displayed: 19 waiting, 12 sent/no reply and 15 rejected. These are provisional mailbox classifications, not a fully reconciled application register; interviews and offers remain unconfirmed."
+      "title": "Application reporting",
+      "detail": "All application totals, status buckets and derived metrics are withheld. The public dashboard does not expose preliminary mailbox classifications or private application history."
     },
     {
       "title": "Project and learning evidence",
-      "detail": "NorthStar and Nordwerk remain in progress with scenario assumptions clearly labelled. Business Enquiry Automation remains user-confirmed completed. German study progress remains unscored because no dated completed-session records are present."
+      "detail": "No new project milestone or dated German study record was verified in this run. Existing project descriptions and learning targets remain unchanged; SAP Joule Studio remains under Skills Development."
     }
   ],
   "application_metrics": {
-    "basis": "Initial Gmail mailbox review snapshot covering 46 records; first-pass classification only, not a complete application register.",
-    "total_records": 46,
-    "waiting_first_pass": 19,
-    "sent_no_reply_unconfirmed": 12,
-    "rejected_first_pass": 15,
+    "basis": "Private application register and mailbox evidence have not been fully reconciled; no public aggregate is approved.",
+    "total_records": null,
+    "waiting_first_pass": null,
+    "sent_no_reply_unconfirmed": null,
+    "rejected_first_pass": null,
     "interviews_confirmed": null,
     "offers_confirmed": null,
+    "submitted_total": null,
+    "response_count": null,
+    "rejected_confirmed": null,
+    "interview_count": null,
+    "offer_count": null,
+    "response_rate": null,
+    "rejection_rate": null,
     "reconciled": false,
     "monthly_activity": [],
-    "display_status": "first_pass_unreconciled",
-    "display_note": "The available 46-record first-pass snapshot is displayed. Waiting, sent/no-reply and rejected are provisional mailbox labels, not fully verified application outcomes. Interview and offer counts are not yet confirmed.",
-    "coverage_note": "Counts come from an initial Gmail review and are not exhaustive; individual application records, employer names, messages and follow-up details remain private."
+    "display_status": "withheld_pending_reconciliation",
+    "display_note": "All application statistics are withheld until a complete private application register and mailbox evidence are reconciled and an approved public aggregate schema exists.",
+    "coverage_note": "Individual records, employer names, statuses, email content, private follow-ups and rejection history remain private."
   },
   "changes": [
     {
       "date": "2027-01-02",
-      "area": "Application privacy",
-      "detail": "Published the available 46-record first-pass aggregate (19 waiting, 12 sent/no reply, 15 rejected) with a clear provisional-status label. Individual application records and unverified interview/offer outcomes remain private."
+      "area": "Vacancy freshness",
+      "detail": "No new official employer-source check was performed for this maintenance update. The source-check date remains 2027-01-01; no new vacancy review is claimed."
     },
     {
       "date": "2027-01-02",
-      "area": "Vacancy freshness",
-      "detail": "No new official employer-source check was performed for this maintenance update. The source-check date remains 2027-01-01; no new vacancy review is claimed."
+      "area": "Application privacy",
+      "detail": "Removed provisional mailbox counts and all unreconciled public application metrics; individual records remain private."
+    },
+    {
+      "date": "2027-01-02",
+      "area": "Vacancy review",
+      "detail": "Checked official employer vacancy sources for both job-search tracks. No candidate met all publication gates with prior-application exclusion confirmed."
     }
   ],
   "ready_to_review": [],
@@ -632,11 +644,11 @@
     }
   },
   "job_search_audit": {
-    "review_date": "2027-01-01",
-    "scope": "Sample of current indexed Track A and Track B vacancies, with employer-source checks for shortlisted candidates.",
-    "result": "No new role was promoted to Ready or Verify First: reviewed candidates failed at least one hard gate, were closed/expired, were at a previously applied-to employer, or lacked sufficient official-source evidence.",
+    "review_date": "2027-01-02",
+    "scope": "Official employer vacancy listings sampled across 100% remote Germany and Hamburg-area hybrid working-student roles.",
+    "result": "No vacancy was published. Candidates found in the search had at least one missing or failed hard gate, and private prior-application exclusion could not be confirmed for publication.",
     "published_ready": 0,
     "published_verify_first": 0,
-    "rule": "A role is published only after official employer-source verification of paid status, master's-student eligibility, English sufficiency, work mode/location, hours and prior-application exclusion."
+    "rule": "Publish only after official-source verification of active status, paid status, master's-student eligibility, English sufficiency, exact work mode/location, hours and private prior-application exclusion."
   }
 }
