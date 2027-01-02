@@ -3,7 +3,7 @@
 **Repository:** `Abhishek-14-CFD/career-command-centre`  
 **Hosting:** GitHub Pages  
 **Architecture baseline:** Static HTML, CSS and vanilla JavaScript; `data.json` as the public-safe content source.  
-**Status:** Phases 2–7 have been implemented incrementally; audit remediation is tracked on `fix/full-dashboard-audit-2027-01-02` pending CI and review.
+**Status:** The deployed `main` baseline is commit `f1a5097716dc4c78115202282315bb230fc20b26` (2027-01-02). The live website is the product source of truth. This blueprint describes the current implementation and remaining evidence gates; it does not authorize changes to the website without separate approval.
 
 ## 1. Product objective
 
@@ -31,8 +31,8 @@ The system must remain lightweight, zero-cost where practical, maintainable in t
 - `scripts/check_html.py`: structural HTML validation.
 - `.github/workflows/pages.yml`: validation and deployment.
 
-### Proposed logical data domains
-Keep one public `data.json` initially; organize it into explicit domain objects rather than adding a backend:
+### Current logical data domains
+The deployed implementation uses one public `data.json` file (schema version 3). It is the contract consumed by `index.html` and the validators. Do not introduce a parallel schema or rename keys without updating the renderer, validators and fixtures together. Current domains include:
 - `meta`: schema version, content update date, source-check timestamps and update status.
 - `career_briefing`: priorities and daily summary.
 - `jobs`: ready-to-review, verify-first and excluded public vacancy summaries, with source evidence and hard-gate decisions.
@@ -206,20 +206,35 @@ Treat all source data as untrusted. Validate types, lengths, URLs, dates and enu
 - Stale data must be labelled, not silently presented as current.
 - A successful deployment proves build checks passed, not that the data is fresh or visually correct.
 
-## 8. Current baseline
+## 8. Current deployed baseline
 
 **Audit correction (2027-01-02):** Active vacancies require direct official-employer source verification, matching source domain, evidence note, source-check timestamp no older than the configurable seven-day policy, five-dimension fit rationale and commute evidence for Track B. Reconciled application funnels require complete, monotonic counts. Project counts are rendered from data, not hardcoded.
 
-At blueprint creation:
-- The six-page static dashboard is deployed on GitHub Pages.
-- `index.html` and `data.json` are the current application and data sources.
-- The current job lanes are empty until verified official vacancies are checked.
-- The 46 / 19 / 12 / 15 application figures remain preliminary and unreconciled.
-- Four project entries and five skills-development records exist.
-- German learning structure exists; assessed progress is not currently recorded.
-- Existing HTML, public-data and JavaScript checks run in GitHub Actions.
+At the 2027-01-02 deployed baseline:
+- The six-section static dashboard is deployed on GitHub Pages: Overview, Jobs, Applications, Projects, Skills and German.
+- `index.html` is the presentation/interaction source; `data.json` (schema version 3) is the public content source.
+- Public Ready and Verify First job lanes are empty. The dated screening audit says no candidate passed all publication gates in that review; it is not an exhaustive market-coverage claim.
+- Applications displays a first-pass, unreconciled snapshot: 46 total, 19 waiting, 12 sent/no reply (unconfirmed), 15 rejected (first-pass). Interview and offer counts are null; monthly activity is empty; no conversion rates are published. Individual application/employer records remain private.
+- Overview application cards are labelled `Applications recorded` and `Rejected`. The top trust strip contains only content-update and vacancy-source freshness; publishing/data-health messaging appears in the Overview disclaimer.
+- Five project records and five skills-development records exist. NorthStar remains in progress; fictional Nordwerk scenario values remain explicitly simulated.
+- German learning is at the A1 learning stage, with a four-hour planned daily structure; progress, completed study days, skill progress and assessment remain unrecorded.
+- `sources_checked_at` is 2027-01-01. The maintenance update does not claim that new official vacancy checks were performed on 2027-01-02.
+- GitHub Pages runs public-data, phase-integrity, HTML and inline JavaScript syntax checks before deployment.
 
-## 9. Remediation notes
+## 9. Live interface contract (2027-01-02)
+
+The deployed interface is authoritative. Repository documentation and tests must describe it; they must not silently redefine it.
+
+- Preserve the existing six navigation sections and current visual design. Do not change `index.html` as part of repository documentation synchronization.
+- Overview trust/status strip: show only `Content updated` and `Vacancy sources checked`. Keep publishing/data-health messaging in the Overview disclaimer.
+- Overview application cards: use `Applications recorded` and `Rejected`; first-pass figures must be explicitly labelled unreconciled.
+- Applications: show 46 first-pass records split into 19 waiting, 12 sent/no reply (unconfirmed) and 15 rejected (first-pass). Keep interviews/offers unavailable and do not infer a complete funnel.
+- Jobs: empty public Ready and Verify First lanes remain valid when no current candidate passes official-source and eligibility gates.
+- Projects: derive counts from the five data records; do not hardcode the count or imply all projects are complete.
+- German: show the plan and assessment-not-recorded state; do not infer study completion from planned hours.
+- Current `data.json` dates and update status govern freshness claims. A content-maintenance commit is not a vacancy source check.
+
+## 10. Remediation notes
 
 - Public-data validation checks blocked private field names, email-like values, common credential formats and street-address patterns.
 - Active vacancies require official employer evidence, matching source domain, fresh timestamps, hard-gate decisions and explainable fit scoring.
@@ -228,6 +243,6 @@ At blueprint creation:
 - Browser checks cover project detail navigation, application withholding, reduced-motion mode and responsive overflow.
 - Historical Git commit author metadata cannot be retroactively changed by this remediation; future commits should use GitHub's verified `noreply` address.
 
-## 10. Definition of done
+## 11. Definition of done
 
 The project is complete only when each phase has passed its acceptance criteria, deployment is successful, the live site has been visually verified, privacy checks pass, and the user has received a concise release report. Do not mark a phase complete based solely on code commits or green CI.
