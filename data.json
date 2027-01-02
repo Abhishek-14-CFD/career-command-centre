@@ -40,7 +40,7 @@
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
-    "monthly_activity": null,
+    "monthly_activity": [],
     "display_status": "withheld_pending_reconciliation",
     "display_note": "No public application totals or status breakdowns are shown until a complete private register and mailbox evidence are reconciled."
   },
