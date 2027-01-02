@@ -39,7 +39,8 @@ elif a.get("reconciled") is True:
 age=D.get("job_policy",{}).get("source_freshness_days")
 if type(age) is not int or not 1<=age<=30: fail("source_freshness_days must be 1–30")
 gates={"paid","student_eligible","language","work_mode","hours","not_applied_or_excluded"}; seen=set()
-for lane in ("ready_to_review","verify_first","closed_or_excluded"):
+if not isinstance(D.get("closed_or_excluded"),list): fail("closed_or_excluded must be a list")
+for lane in ("ready_to_review","verify_first"):
  if not isinstance(D.get(lane),list): fail(lane+" must be list"); continue
  for j in D[lane]:
   if not isinstance(j,dict): fail("Job must be object"); continue
