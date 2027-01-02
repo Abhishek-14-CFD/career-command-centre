@@ -12,9 +12,17 @@ def day(v,label):
   return date.fromisoformat(v)
  except ValueError: fail(label+" must use YYYY-MM-DD"); return None
 cd=day(D.get("content_updated_at"),"content_updated_at"); a=D.get("application_metrics",{})
-if a.get("reconciled") is False:
+if a.get("reconciled") is False and a.get("display_status")=="first_pass_unreconciled":
+ for k in ("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass"):
+  if type(a.get(k)) is not int or a[k]<0: fail("First-pass aggregate counts must be non-negative integers")
+ if all(type(a.get(k)) is int for k in ("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass")) and sum(a[k] for k in ("waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass"))!=a["total_records"]: fail("First-pass application buckets do not sum to total")
+ for k in ("interviews_confirmed","offers_confirmed","submitted_total","response_count","rejected_confirmed","interview_count","offer_count","response_rate","rejection_rate"):
+  if a.get(k) is not None: fail("Unverified interview, offer and funnel metrics must remain null")
+ if a.get("monthly_activity") not in (None,[]): fail("Unreconciled monthly activity prohibited")
+ if not a.get("coverage_note"): fail("First-pass aggregate coverage note required")
+elif a.get("reconciled") is False:
  for k in ("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass","interviews_confirmed","offers_confirmed","submitted_total","response_count","rejected_confirmed","interview_count","offer_count","response_rate","rejection_rate"):
-  if a.get(k) is not None: fail("Unreconciled application metrics must be withheld")
+  if a.get(k) is not None: fail("Withheld application metrics must remain null")
  if a.get("monthly_activity") not in (None,[]): fail("Unreconciled monthly activity prohibited")
 elif a.get("reconciled") is True:
  for k in ("total_records","waiting_first_pass","sent_no_reply_unconfirmed","rejected_first_pass","reconciled_at","source_basis","coverage_note"):
