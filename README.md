@@ -22,7 +22,7 @@ See [docs/DEVELOPMENT_BLUEPRINT.md](docs/DEVELOPMENT_BLUEPRINT.md) for the phase
 - Ready-to-review roles must pass every hard gate: paid, student eligible, language, work mode/location, hours and not previously applied to or excluded.
 - Unknown evidence goes to Verify First; any failed hard gate excludes the role.
 - Fit score (0–5) and evidence confidence (high/medium/low) are separate.
-- Only official employer vacancy URLs and actual source-check dates are accepted.
+- Only official employer vacancy URLs and actual source-check dates are accepted. Every vacancy card displays the source-check date, official-source verification status, fit rationale and source-evidence note.
 
 ## Application data and privacy
 This repository and its GitHub Pages website are public. Individual application records, employer-specific statuses, email content, personal follow-up details, personal contact information and confidential data must never be published.
