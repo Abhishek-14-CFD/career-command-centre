@@ -24,7 +24,7 @@
     },
     {
       "title": "Application statistics",
-      "detail": "Public application totals and funnel metrics are withheld because a complete private application register has not been reconciled. No preliminary mailbox counts are published."
+      "detail": "The available 46-record first-pass Gmail snapshot is now displayed: 19 waiting, 12 sent/no reply and 15 rejected. These are provisional mailbox classifications, not a fully reconciled application register; interviews and offers remain unconfirmed."
     },
     {
       "title": "Project and learning evidence",
@@ -32,23 +32,24 @@
     }
   ],
   "application_metrics": {
-    "basis": "Public reporting withheld pending complete private application-register reconciliation.",
-    "total_records": null,
-    "waiting_first_pass": null,
-    "sent_no_reply_unconfirmed": null,
-    "rejected_first_pass": null,
+    "basis": "Initial Gmail mailbox review snapshot covering 46 records; first-pass classification only, not a complete application register.",
+    "total_records": 46,
+    "waiting_first_pass": 19,
+    "sent_no_reply_unconfirmed": 12,
+    "rejected_first_pass": 15,
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
     "monthly_activity": [],
-    "display_status": "withheld_pending_reconciliation",
-    "display_note": "No public application totals or status breakdowns are shown until a complete private register and mailbox evidence are reconciled."
+    "display_status": "first_pass_unreconciled",
+    "display_note": "The available 46-record first-pass snapshot is displayed. Waiting, sent/no-reply and rejected are provisional mailbox labels, not fully verified application outcomes. Interview and offer counts are not yet confirmed.",
+    "coverage_note": "Counts come from an initial Gmail review and are not exhaustive; individual application records, employer names, messages and follow-up details remain private."
   },
   "changes": [
     {
       "date": "2027-01-02",
       "area": "Application privacy",
-      "detail": "Removed preliminary mailbox counts from public reporting; aggregate metrics remain withheld pending reconciliation."
+      "detail": "Published the available 46-record first-pass aggregate (19 waiting, 12 sent/no reply, 15 rejected) with a clear provisional-status label. Individual application records and unverified interview/offer outcomes remain private."
     },
     {
       "date": "2027-01-02",
