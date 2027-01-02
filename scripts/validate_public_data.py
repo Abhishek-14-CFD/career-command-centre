@@ -36,20 +36,15 @@ metric_keys = ("total_records", "waiting_first_pass", "sent_no_reply_unconfirmed
 if metrics.get("reconciled") not in (True, False) or not metrics.get("basis"):
     raise SystemExit("Application metrics must declare reconciliation state and provenance")
 if metrics.get("reconciled") is False:
-    # First-pass mailbox classifications may be displayed only with explicit provenance;
-    # they must never be treated as reconciled submitted-application outcomes.
-    for key in metric_keys:
-        value = metrics.get(key)
-        if not isinstance(value, int) or value < 0:
-            raise SystemExit(f"Preliminary application metric {key} must be a non-negative integer")
-    if sum(metrics[k] for k in metric_keys[1:]) != metrics["total_records"]:
-        raise SystemExit("Preliminary mailbox categories must sum to total_records")
-    if not metrics.get("basis") or metrics.get("display_status") != "preliminary_first_pass":
-        raise SystemExit("Preliminary application counts require provenance and explicit display status")
+    # Unreconciled application data must not expose counts or funnel metrics publicly.
+    if any(metrics.get(key) is not None for key in metric_keys):
+        raise SystemExit("Unreconciled application counts must be withheld (null)")
     if metrics.get("monthly_activity") not in (None, []):
         raise SystemExit("Unreconciled metrics cannot publish monthly activity")
     if any(metrics.get(k) is not None for k in ("interviews_confirmed", "offers_confirmed")):
         raise SystemExit("Unreconciled metrics cannot publish confirmed interview or offer counts")
+    if metrics.get("display_status") != "withheld_pending_reconciliation":
+        raise SystemExit("Unreconciled metrics must be marked withheld_pending_reconciliation")
 elif metrics.get("reconciled") is True:
     for key in metric_keys:
         if not isinstance(metrics.get(key), int) or metrics[key] < 0:

@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
-  "content_updated_at": "2027-01-01",
+  "content_updated_at": "2027-01-02",
   "sources_checked_at": "2027-01-01",
-  "update_status": "Official-source sample reviewed on 2027-01-01; no new vacancy passed every hard gate and prior-application exclusion.",
+  "update_status": "Application reporting privacy correction prepared on 2027-01-02. Job-source freshness remains at the last recorded check; no new official vacancy checks are claimed in this update.",
   "priorities": [
     {
       "title": "Verify suitable vacancies before shortlisting",
@@ -20,31 +20,42 @@
   "briefing": [
     {
       "title": "Vacancy freshness",
-      "detail": "No fresh vacancy-source check is recorded in this snapshot. Treat the job list as empty until official employer pages have been checked."
+      "detail": "No new official vacancy-source check is recorded in this maintenance run. Treat job lists as unchanged from the last recorded source check."
     },
     {
       "title": "Application statistics",
-      "detail": "Application records have not been reconciled against a complete private application register. Public totals, employer-level outcomes and conversion metrics are therefore withheld."
+      "detail": "Public application totals and funnel metrics are withheld because a complete private application register has not been reconciled. No preliminary mailbox counts are published."
     },
     {
-      "title": "Privacy",
-      "detail": "Public project summaries are based on documented artefacts and tests. Individual application records, employer outcomes, personal messages and confidential project data remain private."
+      "title": "Project and learning evidence",
+      "detail": "NorthStar and Nordwerk remain in progress with scenario assumptions clearly labelled. Business Enquiry Automation remains user-confirmed completed. German study progress remains unscored because no dated completed-session records are present."
     }
   ],
   "application_metrics": {
-    "basis": "Initial Gmail first-pass review on 2027-01-01; 46 records classified, not exhaustive and not reconciled against a complete private application register.",
-    "total_records": 46,
-    "waiting_first_pass": 19,
-    "sent_no_reply_unconfirmed": 12,
-    "rejected_first_pass": 15,
+    "basis": "Public reporting withheld pending complete private application-register reconciliation.",
+    "total_records": null,
+    "waiting_first_pass": null,
+    "sent_no_reply_unconfirmed": null,
+    "rejected_first_pass": null,
     "interviews_confirmed": null,
     "offers_confirmed": null,
     "reconciled": false,
     "monthly_activity": [],
-    "display_status": "preliminary_first_pass",
-    "display_note": "Preliminary mailbox classifications only. These are not verified submitted-application totals; sent/no-reply is kept separate from confirmed pending."
+    "display_status": "withheld_pending_reconciliation",
+    "display_note": "No public application totals or status breakdowns are shown until a complete private register and mailbox evidence are reconciled."
   },
-  "changes": [],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "area": "Application privacy",
+      "detail": "Removed preliminary mailbox counts from public reporting; aggregate metrics remain withheld pending reconciliation."
+    },
+    {
+      "date": "2027-01-02",
+      "area": "Job intelligence",
+      "detail": "Reviewed official employer vacancy pages; no candidate promoted to Ready without all hard gates and prior-application exclusion evidence."
+    }
+  ],
   "ready_to_review": [],
   "verify_first": [],
   "closed_or_excluded": [],
