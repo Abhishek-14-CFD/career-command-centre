@@ -95,6 +95,7 @@ blocked={re.sub(r"[^a-z0-9]","",x) for x in blocked}
 email=re.compile(r"(?i)(?<![\w.+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])")
 secret=re.compile(r"(?i)(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:live|proj)-[A-Za-z0-9_-]{16,}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----)")
 address=re.compile(r"(?i)\b(?:[A-ZÄÖÜ][\wÄÖÜäöüß.-]+\s+){0,3}(?:straße|strasse|street|road|avenue|weg|platz)\s+\d+[a-z]?\b")
+phone=re.compile(r"(?<!\\w)(?:(?:\\+|00)\\d{1,3}[\\s()./-]*)?0\\d{2,5}(?:[\\s()./-]*\\d){6,10}(?!\\w)|(?<!\\w)(?:\\+|00)\\d{1,3}(?:[\\s()./-]*\\d){7,12}(?!\\w)")
 def scan(v,path="root"):
  if isinstance(v,dict):
   for k,x in v.items():
@@ -106,6 +107,7 @@ def scan(v,path="root"):
  elif isinstance(v,str):
   if email.search(v): fail("Email address detected at "+path)
   if secret.search(v): fail("Credential pattern detected at "+path)
+  if phone.search(v): fail("Phone-number pattern detected at "+path)
   if address.search(v): fail("Street address detected at "+path)
 scan(D)
 if E: raise SystemExit("Public data validation failed:\n- "+"\n- ".join(E[:40]))
